@@ -8,7 +8,7 @@ a { color: inherit; }
 button, input, textarea { font: inherit; }
 img { display: block; max-width: 100%; }
 h1, h2, h3, p { margin-top: 0; }
-h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; }
+h1, h2, h3 { overflow-wrap: anywhere; font-family: "Cormorant Garamond", Georgia, serif; }
 :focus-visible { outline: 3px solid #ffd67e; outline-offset: 4px; }
 .skip-link { position: fixed; z-index: 100; top: 12px; left: 12px; padding: 10px 14px; background: white; color: var(--ink); transform: translateY(-150%); }
 .skip-link:focus { transform: translateY(0); }
