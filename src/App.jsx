@@ -49,7 +49,7 @@ const LEGACY_REDIRECTS = {
   "/track-record/ellemme-minibond-cinque/": "/track-record/ellemme-minibond-5-milioni/",
 };
 
-function resolvePage(pathname) {
+function resolvePage(pathname, area) {
   const path = normalizePath(pathname);
   if (path === "/") return { key: "home", element: <HomePage /> };
   if (path === "/chi-siamo/") return { key: "about", element: <AboutPage /> };
@@ -70,7 +70,7 @@ function resolvePage(pathname) {
   }
 
   if (path === "/contatti/") return { key: path, element: <ContactPage /> };
-  if (path === "/prenota/") return { key: path, element: <ContactPage booking /> };
+  if (path === "/prenota/") return { key: path, element: <ContactPage booking area={area} key={area} /> };
   if (path === "/prenota/grazie/") return { key: path, element: <GraziePage /> };
   if (path === "/privacy-policy/") return { key: path, element: <LegalPage type="privacy" /> };
   if (path === "/cookie-policy/") return { key: path, element: <LegalPage type="cookie" /> };
@@ -84,7 +84,8 @@ export function App({ initialPath }) {
   const pathname = location.split(/[?#]/)[0];
   const legacyTarget = LEGACY_REDIRECTS[normalizePath(pathname)];
   const effectivePath = legacyTarget ? legacyTarget.split("#")[0] : pathname;
-  const page = resolvePage(effectivePath);
+  const area = new URL(location, "https://local.invalid").searchParams.get("area");
+  const page = resolvePage(effectivePath, area);
 
   useEffect(() => {
     if (legacyTarget && typeof window !== "undefined") {

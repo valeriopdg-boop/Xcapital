@@ -11,7 +11,7 @@ import "./styles.css";
 const container = document.getElementById("root");
 const app = (
   <React.StrictMode>
-    <App />
+    <App initialPath={container.hasChildNodes() ? window.location.pathname : undefined} />
   </React.StrictMode>
 );
 
