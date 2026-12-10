@@ -9,6 +9,7 @@ export function useClientLocation(initialPath) {
 
   useEffect(() => {
     const sync = () => setLocation(currentLocation());
+    sync();
     window.addEventListener("popstate", sync);
     return () => window.removeEventListener("popstate", sync);
   }, []);
@@ -17,7 +18,7 @@ export function useClientLocation(initialPath) {
     const hash = window.location.hash;
     document.documentElement.scrollTop = 0;
     if (hash) {
-      requestAnimationFrame(() => document.querySelector(hash)?.scrollIntoView());
+      requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
     }
   }, [location]);
 
@@ -25,7 +26,7 @@ export function useClientLocation(initialPath) {
 }
 
 export function navigate(href) {
-  const destination = new URL(href, window.location.origin);
+  const destination = new URL(href, window.location.href);
   if (destination.origin !== window.location.origin) {
     window.location.assign(destination.href);
     return;
@@ -48,8 +49,9 @@ export function Link({ href, children, onClick, ...props }) {
       props.target === "_blank"
     ) return;
 
-    const destination = new URL(href, window.location.origin);
+    const destination = new URL(href, window.location.href);
     if (destination.origin !== window.location.origin) return;
+    if (href.startsWith("#")) return;
     event.preventDefault();
     navigate(href);
   };

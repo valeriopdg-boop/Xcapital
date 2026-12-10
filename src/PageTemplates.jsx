@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowLeft, ArrowRight, Buildings, CaretDown, ChartLineUp, CheckCircle, Compass, Database, Handshake, Leaf, LinkedinLogo, Megaphone, MagnifyingGlass, Rocket, ShareNetwork, ShieldCheck, Target, UsersThree } from "@phosphor-icons/react";
+import { ArrowDown, ArrowRight, Buildings, CaretDown, ChartLineUp, CheckCircle, Compass, Database, Handshake, Leaf, LinkedinLogo, Megaphone, MagnifyingGlass, Rocket, ShareNetwork, ShieldCheck, Target, UsersThree } from "@phosphor-icons/react";
 import * as approvedContent from "./content.js";
 import { Link, navigate } from "./router.jsx";
 import articles from "./generated/articles.json";
@@ -42,7 +42,7 @@ function StatNumber({ value }) {
   return <strong ref={ref}>{display}</strong>;
 }
 
-function PageHero({ eyebrow, title, description, image = "/assets/hero-team.webp", imageAlt = "Professionisti Delex Capital al lavoro", cta = true, crumbs }) {
+function PageHero({ eyebrow, title, description, scrollLabel = "Scopri di più", image = "/assets/hero-team.webp", imageAlt = "Professionisti Delex Capital al lavoro", cta = true, crumbs }) {
   return (
     <section className="hero page-hero" aria-labelledby="page-title">
       <div className="hero-copy">
@@ -52,8 +52,8 @@ function PageHero({ eyebrow, title, description, image = "/assets/hero-team.webp
         <p className="eyebrow">{eyebrow}</p>
         <h1 id="page-title">{title}</h1>
         <p className="hero-lead">{description}</p>
-        {cta && <div className="button-row"><Link className="button button-primary" href="/prenota/">Parla con un esperto <ArrowRight aria-hidden="true" /></Link></div>}
-        <Link className="scroll-cue" href="#page-content"><ArrowDown aria-hidden="true" /> Scopri di più</Link>
+        {cta && <div className="button-row"><Link className="button button-primary" href="/prenota/">Richiedi un confronto <ArrowRight aria-hidden="true" /></Link></div>}
+        <Link className="scroll-cue" href="#page-content"><ArrowDown aria-hidden="true" /> {scrollLabel}</Link>
       </div>
       <figure className="hero-media">
         <img src={image} alt={imageAlt} />
@@ -63,8 +63,9 @@ function PageHero({ eyebrow, title, description, image = "/assets/hero-team.webp
   );
 }
 
-function TransactionCard({ transaction }) {
-  return <Link className="transaction-card" href={`/track-record/${transaction.slug}/`}><div className="transaction-logo"><img src={transaction.image} alt={transaction.client} /></div><p className="eyebrow">{transaction.area}</p><h3>{transaction.client}</h3><p>{transaction.type}</p><strong>{transaction.amount}</strong><span>Scheda operazione <ArrowRight aria-hidden="true" /></span></Link>;
+function TransactionCard({ transaction, showRole = false }) {
+  return <Link className="transaction-card" href={`/track-record/${transaction.slug}/`}><div className="transaction-logo"><img src={transaction.image} alt={transaction.client} /></div><p className="eyebrow">{transaction.area}</p><h3>{transaction.client}</h3><p>{transaction.type}</p>{showRole && <p>{transaction.role}</p>}
+      <strong>{transaction.amount}</strong><span>Scheda operazione <ArrowRight aria-hidden="true" /></span></Link>;
 }
 
 function MandateCard({ mandate }) {
@@ -78,23 +79,6 @@ function MandateCard({ mandate }) {
         <div><dt>Ruolo di Delex Capital</dt><dd>{mandate.role}</dd></div>
       </dl>
     </article>
-  );
-}
-
-function TransactionSlider({ items }) {
-  const trackRef = useRef(null);
-  const scrollByCard = (direction) => {
-    const track = trackRef.current;
-    if (track) track.scrollBy({ left: direction * track.clientWidth * 0.7, behavior: "smooth" });
-  };
-  return (
-    <div className="slider-wrap">
-      <div className="transaction-slider" ref={trackRef}>{items.map((transaction) => <TransactionCard transaction={transaction} key={transaction.slug} />)}</div>
-      <div className="slider-nav">
-        <button type="button" aria-label="Operazioni precedenti" onClick={() => scrollByCard(-1)}><ArrowLeft aria-hidden="true" /></button>
-        <button type="button" aria-label="Operazioni successive" onClick={() => scrollByCard(1)}><ArrowRight aria-hidden="true" /></button>
-      </div>
-    </div>
   );
 }
 
@@ -171,7 +155,7 @@ function SessionForm({ areaLabel }) {
 function ClosingCta({ title = "Parliamo del tuo progetto.", description = "Un primo confronto può aiutare a mettere a fuoco priorità, rischi e opportunità." }) {
   return (
     <section className="closing-cta">
-      <div><p className="eyebrow">Una conversazione può fare la differenza</p><h2>{title}</h2><p>{description}</p><Link className="button button-primary" href="/prenota/">Prenota una call <ArrowRight aria-hidden="true" /></Link></div>
+      <div><p className="eyebrow">Una conversazione può fare la differenza</p><h2>{title}</h2><p>{description}</p><Link className="button button-primary" href="/prenota/">Richiedi un confronto <ArrowRight aria-hidden="true" /></Link></div>
       <p>Connecting opportunities.<br /><strong>Creating value.</strong></p>
     </section>
   );
@@ -180,15 +164,35 @@ function ClosingCta({ title = "Parliamo del tuo progetto.", description = "Un pr
 export function HomePage() {
   return (
     <>
-      <section className="hero" aria-labelledby="hero-title">
+      <section className="hero home-hero" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="eyebrow">Consulenza strategica indipendente</p>
-          <h1 id="hero-title">Advisory indipendente per M&A, finanza straordinaria, immobiliare ed energia.</h1>
-          <p className="hero-lead"><strong>Dalla strategia alla crescita. Risultati concreti, competenze reali.</strong><br />Una boutique indipendente che affianca imprenditori, aziende e investitori in operazioni straordinarie, raccolta di capitale ed esecuzione strategica.</p>
-          <div className="button-row"><Link className="button button-primary" href="/prenota/">Prenota una call gratuita <ArrowRight aria-hidden="true" /></Link><Link className="text-link" href="/servizi/">Scopri i servizi <ArrowRight aria-hidden="true" /></Link></div>
-          <Link className="scroll-cue" href="#valori"><ArrowDown aria-hidden="true" /> Scorri</Link>
+          <h1 id="hero-title">Advisory indipendente per le operazioni straordinarie</h1>
+          <p className="hero-lead">Affianchiamo imprese e investitori in M&A, raccolta di capitali, immobiliare ed energia.</p>
+          <div className="button-row">
+            <Link className="button button-primary" href="/prenota/">Richiedi un primo confronto</Link>
+            <Link className="text-link" href="/track-record/">Vedi le operazioni</Link>
+          </div>
         </div>
         <figure className="hero-media"><img src="/assets/hero-team.webp" alt="Un confronto tra i senior advisor Delex Capital" /><figcaption>Connecting opportunities.<br />Creating value.</figcaption></figure>
+      </section>
+
+      <section className="operations-preview light-section" aria-labelledby="operations-title">
+        <div className="section-heading"><div><p className="eyebrow">Track Record</p><h2 id="operations-title">Operazioni recenti.</h2><p>Una selezione delle operazioni concluse seguite dal team Delex Capital.</p></div><Link className="button button-primary" href="/track-record/">Vedi tutte le operazioni <ArrowRight aria-hidden="true" /></Link></div>
+        <div className="transaction-grid">{transactions.slice(0, 3).map((transaction) => <TransactionCard key={transaction.slug} transaction={transaction} showRole />)}</div>
+      </section>
+
+      <section className="challenge-section light-section" aria-labelledby="challenge-title">
+        <div className="section-heading">
+          <div><p className="eyebrow">La tua sfida</p><h2 id="challenge-title">Qual è la tua sfida oggi?</h2><p>Scegli il percorso più vicino al tuo obiettivo.</p></div>
+        </div>
+        <div className="challenge-grid">
+          <Link href="/servizi/fusioni-acquisizioni/" className="challenge-card"><h3>Voglio fare un’acquisizione o cedere la mia impresa</h3><ArrowRight aria-hidden="true" /></Link>
+          <Link href="/servizi/energia-infrastrutture/" className="challenge-card"><h3>Voglio finanziare un progetto di energia rinnovabile</h3><ArrowRight aria-hidden="true" /></Link>
+          <Link href="/servizi/immobiliare/" className="challenge-card"><h3>Cerco opportunità di investimento immobiliare</h3><ArrowRight aria-hidden="true" /></Link>
+          <Link href="/servizi/advisory-strategico/" className="challenge-card"><h3>Ho bisogno di consulenza strategica per la mia azienda</h3><ArrowRight aria-hidden="true" /></Link>
+          <Link href="/servizi/marketing-comunicazione/" className="challenge-card"><h3>Voglio far crescere vendite e marchio</h3><ArrowRight aria-hidden="true" /></Link>
+          <Link href="/servizi/finanza-raccolta-capitali/" className="challenge-card"><h3>Devo raccogliere capitale</h3><ArrowRight aria-hidden="true" /></Link>
+        </div>
       </section>
 
       <section className="proof-strip" id="valori" aria-label="I nostri valori">
@@ -219,18 +223,6 @@ export function HomePage() {
         <div className="competency-list grid-three">{serviceHubs.map((hub, index) => { const Icon = areaIcons[index] || Compass; return <Link className="competency" href={hub.path} key={hub.path} aria-label={`Scopri ${hub.label}`}><Icon size={32} weight="light" aria-hidden="true" /><h3>{hub.label}</h3><p>{hub.navDesc}</p></Link>; })}</div>
       </section>
 
-      <section className="challenge-section light-section" aria-labelledby="challenge-title">
-        <div className="section-heading">
-          <div><p className="eyebrow">La tua sfida</p><h2 id="challenge-title">Qual è la tua sfida oggi?</h2><p>Cinque percorsi per raggiungere subito l’area più vicina al tuo obiettivo.</p></div>
-        </div>
-        <div className="challenge-grid">
-          <Link href="/servizi/fusioni-acquisizioni/" className="challenge-card"><span>01</span><h3>Voglio fare un’acquisizione o cedere la mia impresa</h3><ArrowRight aria-hidden="true" /></Link>
-          <Link href="/servizi/energia-infrastrutture/" className="challenge-card"><span>02</span><h3>Voglio finanziare un progetto di energia rinnovabile</h3><ArrowRight aria-hidden="true" /></Link>
-          <Link href="/servizi/immobiliare/" className="challenge-card"><span>03</span><h3>Cerco opportunità di investimento immobiliare</h3><ArrowRight aria-hidden="true" /></Link>
-          <Link href="/servizi/advisory-strategico/" className="challenge-card"><span>04</span><h3>Ho bisogno di consulenza strategica per la mia azienda</h3><ArrowRight aria-hidden="true" /></Link>
-          <Link href="/servizi/marketing-comunicazione/" className="challenge-card"><span>05</span><h3>Voglio far crescere vendite e marchio</h3><ArrowRight aria-hidden="true" /></Link>
-        </div>
-      </section>
 
       <section className="stats-band" aria-label="Delex Capital in numeri">
         <div className="stats-grid">
@@ -280,10 +272,6 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="operations-preview light-section" aria-labelledby="operations-title">
-        <div className="section-heading"><div><p className="eyebrow">Track Record</p><h2 id="operations-title">Operazioni recenti.</h2><p>Una selezione delle operazioni concluse seguite dal team Delex Capital.</p></div><Link className="button button-primary" href="/track-record/">Vedi tutte le operazioni <ArrowRight aria-hidden="true" /></Link></div>
-        <TransactionSlider items={transactions} />
-      </section>
 
       <NewsletterSection />
 
@@ -347,6 +335,8 @@ function NewsletterSection() {
 }
 
 export function HubPage({ hub }) {
+  const isMergers = hub.path === "/servizi/fusioni-acquisizioni/";
+  const bookingHref = `/prenota/?area=${encodeURIComponent(hub.label)}`;
   const related = hub.relatedPaths.map((path) => serviceHubs.find((item) => item.path === path)).filter(Boolean);
   const concluded = hub.trackConcluded.map((slug) => transactions.find((t) => t.slug === slug)).filter(Boolean);
   const mandates = hub.trackMandates.map((id) => activeMandates.find((m) => m.id === id)).filter(Boolean);
@@ -354,17 +344,15 @@ export function HubPage({ hub }) {
 
   return (
     <>
-      <PageHero eyebrow={hub.eyebrow} title={hub.title} description={hub.description} image={hub.image} crumbs={[{ label: "Home", href: "/" }, { label: "Servizi", href: "/servizi/" }, { label: hub.label }]} />
+      <PageHero eyebrow={hub.eyebrow} title={hub.title} description={hub.description} image={hub.image} cta={!isMergers} scrollLabel="Vedi le aree di intervento" crumbs={[{ label: "Home", href: "/" }, { label: "Servizi", href: "/servizi/" }, { label: hub.label }]} />
       <section className="hub-body light-section" id="page-content">
         <div className="hub-main">
-          <p className="hub-intro">{hub.description}</p>
-
           <p className="eyebrow">Come operiamo</p>
           <h2 className="hub-subtitle">Le aree di intervento.</h2>
           <div className="accordion">
             {hub.services.map(([title, description]) => (
               <details key={title}>
-                <summary><span>{title}</span><CaretDown size={18} aria-hidden="true" /></summary>
+                <summary><span>{isMergers && title === "Cessione d’azienda" ? "Voglio cedere un’azienda" : isMergers && title === "Acquisizioni" ? "Voglio acquisire un’azienda" : title}</span><CaretDown size={18} aria-hidden="true" /></summary>
                 <p>{description}</p>
               </details>
             ))}
@@ -392,17 +380,17 @@ export function HubPage({ hub }) {
 
           <FaqSection faqs={hub.faqs} />
 
-          <SessionForm areaLabel={hub.label} />
+          {isMergers ? <Link className="button button-primary" href={bookingHref}>Richiedi un primo confronto</Link> : <SessionForm areaLabel={hub.label} />}
         </div>
         <aside className="hub-sidebar">
           <div className="metric-cards">
             {hub.sidebarMetrics.map(([value, label]) => <div className="metric-card" key={label}><strong>{value}</strong><span>{label}</span></div>)}
           </div>
-          <div className="sidebar-cta">
+          {!isMergers && <div className="sidebar-cta">
             <h3>Prima sessione gratuita</h3>
             <p>45 minuti senza impegno per capire come possiamo aiutarti.</p>
             <Link className="button button-primary" href={`/prenota/?area=${encodeURIComponent(hub.label)}`}>Prenota una call gratuita <ArrowRight aria-hidden="true" /></Link>
-          </div>
+          </div>}
           <div className="sidebar-team">
             <p className="eyebrow">I referenti</p>
             {boardWithPhoto.map((member) => (
@@ -418,7 +406,7 @@ export function HubPage({ hub }) {
           </nav>
         </aside>
       </section>
-      <ClosingCta title={`Confrontiamoci su ${hub.label.toLowerCase()}.`} />
+      {!isMergers && <ClosingCta title={`Confrontiamoci su ${hub.label.toLowerCase()}.`} />}
     </>
   );
 }
@@ -470,14 +458,19 @@ export function TrackRecordPage({ slug }) {
 
   return (
     <>
-      <PageHero eyebrow="Track Record" title="Le nostre operazioni." description="Operazioni diverse. Un unico standard di esecuzione." crumbs={[{ label: "Home", href: "/" }, { label: "Track Record" }]} />
-      <section className="operations-archive light-section" id="page-content">
-        <div className="section-heading"><div><p className="eyebrow">Operazioni concluse</p><h2>Risultati costruiti insieme.</h2><p>Una selezione di operazioni perfezionate con il supporto del team.</p></div><div className="filter-row" role="group" aria-label="Filtra per area di servizio">{categories.map((category) => <button key={category} type="button" className={category === filter ? "filter-chip is-active" : "filter-chip"} onClick={() => setFilter(category)}>{category}</button>)}</div></div>
-        <div className="transaction-grid">{visible.map((transaction) => <TransactionCard transaction={transaction} key={transaction.slug} />)}</div>
+      <section className="operations-archive light-section compact-page" id="page-content">
+        <h1>Track Record</h1>
+        <p>Esplora operazioni concluse e mandati in corso per area di servizio.</p>
+        <div className="filter-row" role="group" aria-label="Filtra per area di servizio">
+          {categories.map((category) => <button key={category} type="button" className={category === filter ? "filter-chip is-active" : "filter-chip"} aria-pressed={category === filter} onClick={() => setFilter(category)}>{category}</button>)}
+        </div>
+        <p className="sr-only" role="status">{visible.length} operazioni concluse e {visibleMandates.length} mandati in corso.</p>
+        <h2>Operazioni concluse <span className="result-count">({visible.length})</span></h2>
+        {visible.length > 0 ? <div className="transaction-grid">{visible.map((transaction) => <TransactionCard transaction={transaction} key={transaction.slug} />)}</div> : <p>Nessuna operazione conclusa pubblicata per quest’area.</p>}
 
         <div className="mandates-section" id="mandati-in-corso">
-          <div className="section-heading"><div><p className="eyebrow">Mandati in corso</p><h2>Le operazioni su cui stiamo lavorando.</h2><p>Mandati attivi anonimi: nome e dettagli saranno pubblicati, se autorizzati, a operazione conclusa.</p></div><aside><strong>Dati al 30 giugno 2026</strong><span>33 mandati attivi complessivi.</span></aside></div>
-          <div className="mandate-grid">{visibleMandates.map((mandate) => <MandateCard mandate={mandate} key={mandate.id} />)}</div>
+          <div className="section-heading"><div><h2>Mandati in corso <span className="result-count">({visibleMandates.length})</span></h2><p>Mandati attivi anonimi: nome e dettagli saranno pubblicati, se autorizzati, a operazione conclusa.</p></div><aside><strong>Dati al 30 giugno 2026</strong><span>33 mandati attivi complessivi.</span></aside></div>
+          {visibleMandates.length > 0 ? <div className="mandate-grid">{visibleMandates.map((mandate) => <MandateCard mandate={mandate} key={mandate.id} />)}</div> : <p>Nessun mandato in corso pubblicato per quest’area.</p>}
         </div>
       </section>
       <ClosingCta />
@@ -558,9 +551,9 @@ export function AboutPage() {
   );
 }
 
-export function ContactPage({ booking = false }) {
+export function ContactPage({ booking = false, area }) {
   const [status, setStatus] = useState("idle");
-  const areaFromQuery = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("area") : null;
+  const selectedArea = serviceHubs.find((hub) => hub.label === area)?.label ?? "";
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -584,11 +577,13 @@ export function ContactPage({ booking = false }) {
 
   return (
     <>
-      <PageHero eyebrow={booking ? "Prenota una call gratuita" : "Contatti"} title={booking ? "Prenota una call gratuita di 45 minuti." : "Parliamo del tuo progetto."} description="Raccontaci il contesto e l’obiettivo su cui desideri confrontarti: ti risponderà il referente più adatto." cta={false} crumbs={[{ label: "Home", href: "/" }, { label: booking ? "Prenota" : "Contatti" }]} />
-      <section className="competencies-section light-section" id="page-content">
-        <div className="section-heading"><div><p className="eyebrow">Primo contatto</p><h2>{status === "sent" ? "Richiesta inviata." : "Raccontaci il tuo obiettivo."}</h2><p>{status === "sent" ? "Grazie: ti ricontatteremo al più presto." : "Compila il modulo o scrivici direttamente: ogni richiesta viene letta dal team."}</p></div></div>
+      <section className="competencies-section light-section compact-page contact-page" id="page-content">
+        <h1>{booking ? "Richiedi un primo confronto" : "Contatti"}</h1>
+        <p>{booking ? "Raccontaci il tuo obiettivo. Ti ricontatteremo per concordare l’orario di un primo confronto gratuito di 45 minuti." : "Scrivici per parlare del tuo progetto."}</p>
+        <div className="contact-grid">
+        {status === "sent" ? <div className="dialog-success" role="status"><CheckCircle size={48} weight="light" aria-hidden="true" /><h2>Grazie.</h2><p>La tua richiesta è stata inviata al team Delex Capital.</p><button className="button button-primary" type="button" onClick={() => setStatus("idle")}>Nuova richiesta</button></div> : <form className="contact-dialog" style={{ display: "block", position: "static", margin: 0, maxHeight: "none", boxShadow: "none", border: "1px solid var(--line)" }} onSubmit={handleSubmit}><label>Nome e cognome <span className="optional">(obbligatorio)</span><input name="name" autoComplete="name" required /></label><label>Email professionale <span className="optional">(obbligatoria)</span><input name="email" type="email" autoComplete="email" required /></label><label>Azienda <span className="optional">(facoltativo)</span><input name="company" autoComplete="organization" /></label><label>Telefono <span className="optional">(facoltativo)</span><input name="phone" type="tel" autoComplete="tel" /></label><label>Area di interesse <span className="optional">(facoltativa)</span><select name="area" defaultValue={selectedArea}><option value="">Seleziona un’area</option>{serviceHubs.map((hub) => <option key={hub.path} value={hub.label}>{hub.label}</option>)}<option value="Altro">Altro / Non so ancora</option></select></label><label>Messaggio <span className="optional">(obbligatorio)</span><textarea name="message" rows="5" required /></label><div className="hp-field" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div><label className="consent"><input type="checkbox" required /><span>Ho letto l’<Link href="/privacy-policy/">informativa privacy</Link> e acconsento al trattamento dei dati per essere ricontattato. (Obbligatorio)</span></label>{status === "error" && <p className="form-error" role="alert">L’invio non è riuscito. Scrivici direttamente a <a href={companyDetails.emailHref}>{companyDetails.email}</a>.</p>}<button className="button button-primary" type="submit" disabled={status === "sending"}>{status === "sending" ? "Invio in corso…" : "Invia la richiesta"} <ArrowRight aria-hidden="true" /></button></form>}
         <address className="contact-details"><div><span>Sedi</span><strong>{companyDetails.offices}</strong><small>{companyDetails.address}</small></div><a href={companyDetails.phoneHref}><span>Telefono</span><strong>{companyDetails.phone}</strong></a><a href={companyDetails.emailHref}><span>Email</span><strong>{companyDetails.email}</strong></a></address>
-        {status === "sent" ? <div className="dialog-success" role="status"><CheckCircle size={48} weight="light" aria-hidden="true" /><h2>Grazie.</h2><p>La tua richiesta è stata inviata al team Delex Capital.</p><button className="button button-primary" type="button" onClick={() => setStatus("idle")}>Nuova richiesta</button></div> : <form className="contact-dialog" style={{ display: "block", position: "static", margin: 0, maxHeight: "none", boxShadow: "none", border: "1px solid var(--line)" }} onSubmit={handleSubmit}><label>Nome e cognome<input name="name" autoComplete="name" required /></label><label>Email professionale<input name="email" type="email" autoComplete="email" required /></label><label>Azienda<input name="company" autoComplete="organization" /></label><label>Telefono <span className="optional">(facoltativo)</span><input name="phone" type="tel" autoComplete="tel" /></label><label>Area di interesse<select name="area" defaultValue={areaFromQuery || ""}><option value="">Seleziona un’area</option>{serviceHubs.map((hub) => <option key={hub.path} value={hub.label}>{hub.label}</option>)}<option value="Altro">Altro / Non so ancora</option></select></label><label>Messaggio<textarea name="message" rows="5" required /></label><div className="hp-field" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div><label className="consent"><input type="checkbox" required /><span>Ho letto l’<Link href="/privacy-policy/">informativa privacy</Link> e acconsento al trattamento dei dati per essere ricontattato.</span></label>{status === "error" && <p className="form-error" role="alert">L’invio non è riuscito. Scrivici direttamente a <a href={companyDetails.emailHref}>{companyDetails.email}</a>.</p>}<button className="button button-primary" type="submit" disabled={status === "sending"}>{status === "sending" ? "Invio in corso…" : "Invia la richiesta"} <ArrowRight aria-hidden="true" /></button></form>}
+        </div>
       </section>
     </>
   );

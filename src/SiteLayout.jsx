@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowSquareOut, CaretDown, LinkedinLogo, List, X } from "@phosphor-icons/react";
 import { Link } from "./router.jsx";
 import { companyDetails, serviceHubs } from "./siteRoutes.js";
@@ -20,10 +20,17 @@ function useMobileNavigation() {
 function DesktopNavigation() {
   const [megaOpen, setMegaOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
+  const servicesButton = useRef(null);
+  const resourcesButton = useRef(null);
 
   useEffect(() => {
     if (!megaOpen && !resourcesOpen) return;
-    const onKey = (event) => { if (event.key === "Escape") { setMegaOpen(false); setResourcesOpen(false); } };
+    const onKey = (event) => {
+      if (event.key !== "Escape") return;
+      setMegaOpen(false);
+      setResourcesOpen(false);
+      (megaOpen ? servicesButton : resourcesButton).current?.focus();
+    };
     const onPointer = (event) => { if (!event.target.closest(".primary-nav")) { setMegaOpen(false); setResourcesOpen(false); } };
     document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onPointer);
@@ -41,6 +48,7 @@ function DesktopNavigation() {
       <Link href="/chi-siamo/">Chi siamo</Link>
       <button
         type="button"
+        ref={servicesButton}
         aria-expanded={megaOpen}
         aria-controls="services-mega-menu"
         onClick={() => { setMegaOpen((value) => !value); setResourcesOpen(false); }}
@@ -48,20 +56,6 @@ function DesktopNavigation() {
       >
         Servizi <CaretDown size={14} aria-hidden="true" />
       </button>
-      <Link href="/#metodo">Metodo</Link>
-      <Link href="/track-record/">Track Record</Link>
-      <button
-        type="button"
-        aria-expanded={resourcesOpen}
-        aria-controls="resources-menu"
-        onClick={() => { setResourcesOpen((value) => !value); setMegaOpen(false); }}
-        style={dropButtonStyle}
-      >
-        Risorse <CaretDown size={14} aria-hidden="true" />
-      </button>
-      <a href={companyDetails.communityHref} target="_blank" rel="noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>Community <ArrowSquareOut size={12} aria-hidden="true" /></a>
-      <Link className="button button-primary nav-cta" href="/prenota/">Prenota una call <ArrowRight aria-hidden="true" /></Link>
-
       {megaOpen && (
         <div
           id="services-mega-menu"
@@ -72,6 +66,18 @@ function DesktopNavigation() {
         </div>
       )}
 
+      <Link href="/#metodo">Metodo</Link>
+      <Link href="/track-record/">Track Record</Link>
+      <button
+        type="button"
+        ref={resourcesButton}
+        aria-expanded={resourcesOpen}
+        aria-controls="resources-menu"
+        onClick={() => { setResourcesOpen((value) => !value); setMegaOpen(false); }}
+        style={dropButtonStyle}
+      >
+        Risorse <CaretDown size={14} aria-hidden="true" />
+      </button>
       {resourcesOpen && (
         <div
           id="resources-menu"
@@ -81,6 +87,9 @@ function DesktopNavigation() {
           <Link href="/risorse/rassegna-stampa/" onClick={() => setResourcesOpen(false)} style={{ display: "block", padding: "13px 26px", color: "#e7edf2", textDecoration: "none", fontSize: 14 }}>Rassegna stampa</Link>
         </div>
       )}
+      <a href={companyDetails.communityHref} target="_blank" rel="noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>Community <ArrowSquareOut size={12} aria-hidden="true" /></a>
+      <Link className="button button-primary nav-cta" href="/prenota/">Richiedi un confronto <ArrowRight aria-hidden="true" /></Link>
+
     </nav>
   );
 }
@@ -106,7 +115,7 @@ function MobileNavigation({ open, onNavigate }) {
         </div>
       </details>
       <a href={companyDetails.communityHref} target="_blank" rel="noreferrer" onClick={onNavigate}>Community</a>
-      <Link className="button button-primary nav-cta" href="/prenota/" onClick={onNavigate}>Prenota una call <ArrowRight aria-hidden="true" /></Link>
+      <Link className="button button-primary nav-cta" href="/prenota/" onClick={onNavigate}>Richiedi un confronto <ArrowRight aria-hidden="true" /></Link>
     </nav>
   );
 }
@@ -114,6 +123,18 @@ function MobileNavigation({ open, onNavigate }) {
 export function SiteLayout({ children }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const mobile = useMobileNavigation();
+  const menuToggle = useRef(null);
+
+  useEffect(() => {
+    if (!mobile || !menuOpen) return;
+    const onKey = (event) => {
+      if (event.key !== "Escape") return;
+      setMenuOpen(false);
+      menuToggle.current?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [mobile, menuOpen]);
 
   useEffect(() => {
     const header = document.querySelector(".site-header");
@@ -129,19 +150,19 @@ export function SiteLayout({ children }) {
       <a className="skip-link" href="#main">Vai al contenuto</a>
       <header className="site-header">
         <Link className="brand" href="/" aria-label="Delex Capital homepage">
-          <img className="brand-logo" src="/assets/xcapital-logo.png" alt="Delex Capital" />
+          <img className="brand-logo" src="/assets/xcapital-logo.png" alt="" /><span className="brand-wordmark">Delex Capital</span>
         </Link>
-        <button className="menu-toggle" type="button" aria-label={menuOpen ? "Chiudi menu" : "Apri menu"} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen((value) => !value)}>
+        <button ref={menuToggle} className="menu-toggle" type="button" aria-label={menuOpen ? "Chiudi menu" : "Apri menu"} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen((value) => !value)}>
           {menuOpen ? <X size={25} /> : <List size={25} />}
         </button>
         {mobile ? <MobileNavigation open={menuOpen} onNavigate={() => setMenuOpen(false)} /> : <DesktopNavigation />}
       </header>
 
-      <main id="main">{children}</main>
+      <main id="main" tabIndex={-1}>{children}</main>
 
       <footer className="site-footer">
         <Link className="brand" href="/" aria-label="Delex Capital homepage">
-          <img className="brand-logo brand-logo-footer" src="/assets/xcapital-logo.png" alt="Delex Capital" />
+          <img className="brand-logo brand-logo-footer" src="/assets/xcapital-logo.png" alt="" /><span className="brand-wordmark">Delex Capital</span>
         </Link>
         <nav aria-label="Navigazione a piè di pagina">
           <Link href="/chi-siamo/">Chi siamo</Link>
