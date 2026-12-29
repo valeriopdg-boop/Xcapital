@@ -14,22 +14,15 @@ npm run dev
 Gli articoli della sezione Insight sono file markdown in `content/articles/`,
 convertiti in `src/generated/articles.json` dagli hook `predev`/`prebuild`.
 
-Per scrivere con l'interfaccia redazionale (Decap CMS) in locale:
+Per scrivere con l'interfaccia redazionale in locale, avviare `npm run dev` e
+aprire `http://localhost:5173/admin/index.html` (per il test completo delle API
+usare `vercel dev` con le variabili `CMS_PASSWORD` e `GITHUB_CONTENT_TOKEN`).
 
-```bash
-npm run cms      # proxy Git locale per Decap
-npm run dev      # in un altro terminale
-# poi aprire http://localhost:5173/admin/index.html
-```
-
-(Nota: in dev Vite riserva `/admin/` al fallback SPA; usare il path completo
-`/admin/index.html`. In produzione `/admin/` funziona direttamente.)
-
-In produzione l'interfaccia `/admin/` usa l'OAuth GitHub tramite le funzioni
-`api/auth.js` e `api/callback.js`: richiede una GitHub OAuth App con callback
-`<origine-del-sito>/api/callback` e le variabili ambiente `GITHUB_CLIENT_ID` e
-`GITHUB_CLIENT_SECRET` configurate su Vercel, più `base_url` in
-`public/admin/config.yml` puntato all'origine pubblica.
+In produzione l'interfaccia `/admin/` è un pannello redazionale dedicato che
+autentica con una password condivisa (`CMS_PASSWORD` su Vercel) e salva gli
+articoli su `main` in `content/articles/` tramite la funzione serverless
+`api/cms.js`, che usa `GITHUB_CONTENT_TOKEN` lato server (mai esposto al
+browser). La sessione usa un cookie firmato HttpOnly con durata 7 giorni.
 
 Ogni articolo pubblicato ha un pulsante "Pubblica su LinkedIn" che apre la
 condivisione con il link precompilato (fase 1). La pubblicazione automatica
@@ -41,7 +34,7 @@ LinkedIn con scope `w_organization_social`.
 
 - **Dominio**: `https://www.delexcapital.com` (hosting su Vercel, DNS su Aruba — non cambiare nameserver o record MX, la posta Outlook resta su Microsoft 365).
 - **Branch di produzione**: `main`. Ogni push o commit fatto dall'area redazione su `main` pubblica automaticamente il sito su Vercel in circa 1 minuto, **senza bisogno di Kimi o del computer di sviluppo**.
-- **Area redazione online (per Delex)**: aprire `https://www.delexcapital.com/admin/` da qualsiasi PC o browser → cliccare **"Accedi con GitHub"** con un account GitHub che è stato aggiunto come *Collaborator* al repository `valeriopdg-boop/Xcapital` (permesso *Write*). Gli articoli si scrivono in italiano nell'editor visuale e si pubblicano premendo **Publish**: entrano nella sezione Risorse del sito sotto `/risorse/approfondimenti/<slug>/`.
+- **Area redazione online (per Delex)**: aprire `https://www.delexcapital.com/admin/` da qualsiasi PC o smartphone → inserire la **password della redazione** (non serve nessun account GitHub). Da qui si creano, modificano, salvano come bozza o pubblicano gli articoli con **Pubblica sul sito**, e si carica l'immagine di copertina. L'articolo entra nella sezione Risorse sotto `/risorse/approfondimenti/<slug>/` in circa 1 minuto.
 - **Form contatti e newsletter**: attivi su Brevo tramite funzioni serverless su Vercel. Gli iscritti newsletter finiscono nella lista Brevo ID 30 (`Newsletter sito delexcapital.com`).
 
 Per lavorare sul codice da un altro PC senza Kimi: clonare il repository con un account GitHub autorizzato (`git clone https://github.com/valeriopdg-boop/Xcapital.git`), installare Node.js LTS, eseguire `npm install`, modificare e fare `git push origin main` (Vercel pubblica da solo). Tutte le scelte di design e contenuto sono documentate in `AGENTS.md`.
@@ -62,10 +55,9 @@ npm run test:sites
    (carretta@delexcapital.com, mittente verificato). Il blocco IP per le
    chiavi API su Brevo è disattivato (necessario per gli IP dinamici di
    Vercel). L'iscrizione è a consenso singolo con checkbox GDPR esplicita.
-2. **CMS redazione**: creare una GitHub OAuth App (callback
-   `<dominio>/api/callback`), impostare `GITHUB_CLIENT_ID` e
-   `GITHUB_CLIENT_SECRET` su Vercel e aggiornare `base_url` in
-   `public/admin/config.yml` con l'origine pubblica.
+2. **Redazione**: ATTIVA. Su Vercel (env production) sono configurati
+   `CMS_PASSWORD` (password d'accesso al pannello) e `GITHUB_CONTENT_TOKEN`
+   (token GitHub con scope `repo`, usato solo lato server da `api/cms.js`).
 3. **Dominio**: collegare il dominio definitivo su Vercel, poi aggiornare
    `SITE_ORIGIN` in `scripts/build-sitemap.mjs`, gli URL in `index.html`
    (og:image, JSON-LD) e rimuovere il meta `noindex,nofollow`.

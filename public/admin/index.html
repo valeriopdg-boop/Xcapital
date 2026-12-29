@@ -3,11 +3,457 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex" />
-    <title>Delex Capital — Redazione</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Redazione — Delex Capital</title>
+    <link rel="icon" type="image/png" href="/assets/xcapital-logo.png" />
+    <style>
+      :root {
+        --navy: #061b2a;
+        --brand-navy: #0f233c;
+        --blue: #0587e5;
+        --blue-dark: #0877c1;
+        --paper: #f7f5f0;
+        --ink: #0b2033;
+        --muted: #617080;
+        --line: #d5dde5;
+        --danger: #b42318;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.5; }
+      .topbar { background: var(--brand-navy); color: #fff; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+      .brand { display: flex; align-items: center; gap: 12px; font-weight: 600; letter-spacing: 0.02em; }
+      .brand img { height: 38px; width: auto; }
+      .brand span small { display: block; font-weight: 400; font-size: 12px; color: #b9c8d8; }
+      .container { max-width: 960px; margin: 32px auto; padding: 0 20px 64px; }
+      .card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 28px; box-shadow: 0 4px 20px rgba(15, 35, 60, 0.04); }
+      .login-card { max-width: 420px; margin: 10vh auto; text-align: center; }
+      .login-card h1 { margin: 0 0 8px; font-size: 24px; }
+      .login-card p { color: var(--muted); margin: 0 0 24px; font-size: 14px; }
+      h1.page-title { font-size: 26px; margin: 0; font-weight: 600; }
+      .row-between { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+      label { display: block; font-weight: 600; font-size: 14px; margin: 18px 0 6px; }
+      .hint { font-size: 12px; color: var(--muted); font-weight: 400; margin-left: 6px; }
+      input[type="text"], input[type="password"], input[type="date"], textarea {
+        width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 5px;
+        font-size: 15px; font-family: inherit; color: var(--ink); background: #fff;
+      }
+      input:focus, textarea:focus { outline: 2px solid rgba(5, 135, 229, 0.25); border-color: var(--blue); }
+      textarea.body { min-height: 360px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; line-height: 1.65; }
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; border-radius: 5px; border: 1px solid transparent; font-weight: 600; font-size: 14px; cursor: pointer; text-decoration: none; transition: background 0.15s; }
+      .btn-primary { background: var(--blue); color: #fff; }
+      .btn-primary:hover { background: var(--blue-dark); }
+      .btn-secondary { background: #fff; color: var(--ink); border-color: var(--line); }
+      .btn-secondary:hover { background: #f1f4f8; }
+      .btn-ghost { background: transparent; color: #dceffc; border-color: rgba(255,255,255,0.25); }
+      .btn-danger { background: transparent; color: var(--danger); border-color: #f2c5c2; padding: 7px 12px; font-size: 13px; }
+      .btn-sm { padding: 7px 12px; font-size: 13px; }
+      button:disabled { opacity: 0.55; cursor: wait; }
+      .article-list { display: grid; gap: 12px; }
+      .article-item { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 20px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+      .article-item h3 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
+      .meta { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .badge { display: inline-block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 8px; border-radius: 999px; background: #e7f6ec; color: #177245; }
+      .badge.draft { background: #fff4db; color: #946200; }
+      .alert { padding: 13px 16px; border-radius: 6px; font-size: 14px; margin-bottom: 20px; display: none; }
+      .alert.error { display: block; background: #fef3f2; color: var(--danger); border: 1px solid #f5c2c0; }
+      .alert.success { display: block; background: #ecfdf3; color: #146c43; border: 1px solid #abe4c2; }
+      .toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+      .toolbar button { padding: 6px 10px; font-size: 12px; border: 1px solid var(--line); background: #f8fafc; border-radius: 4px; cursor: pointer; font-weight: 600; }
+      .tabs { display: flex; gap: 4px; margin-top: 18px; border-bottom: 1px solid var(--line); }
+      .tab { padding: 8px 16px; border: none; background: none; font-weight: 600; font-size: 14px; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; }
+      .tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+      .preview { background: #fff; border: 1px solid var(--line); border-radius: 0 0 6px 6px; padding: 24px; min-height: 360px; font-size: 16px; }
+      .preview h2 { font-size: 22px; margin-top: 1.2em; }
+      .preview img { max-width: 100%; border-radius: 4px; }
+      .cover-preview { margin-top: 10px; display: flex; align-items: center; gap: 14px; }
+      .cover-preview img { width: 160px; height: 100px; object-fit: cover; border-radius: 4px; border: 1px solid var(--line); }
+      .checkbox-row { display: flex; align-items: center; gap: 10px; margin-top: 20px; font-size: 14px; font-weight: 600; cursor: pointer; }
+      .checkbox-row input { width: 18px; height: 18px; }
+      .editor-actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+      .editor-actions .left, .editor-actions .right { display: flex; gap: 10px; flex-wrap: wrap; }
+      .muted { color: var(--muted); font-size: 13px; }
+      .empty { text-align: center; padding: 48px 20px; color: var(--muted); background: #fff; border: 1px dashed var(--line); border-radius: 8px; }
+    </style>
   </head>
   <body>
-    <!-- Decap CMS: interfaccia redazionale per gli articoli di Insight -->
-    <script src="https://unpkg.com/decap-cms@^3.1.2/dist/decap-cms.js"></script>
+    <header class="topbar">
+      <div class="brand">
+        <img src="/assets/xcapital-logo.png" alt="Delex Capital" />
+        <span>Delex Capital<small>Area redazione · Insight</small></span>
+      </div>
+      <button id="logoutBtn" class="btn btn-ghost btn-sm" style="display:none">Esci</button>
+    </header>
+
+    <main class="container">
+      <div id="alert" class="alert" role="status"></div>
+
+      <section id="loginView" class="card login-card" style="display:none">
+        <h1>Redazione Delex Capital</h1>
+        <p>Inserisci la password della redazione per scrivere e pubblicare gli articoli</p>
+        <form id="loginForm">
+          <input type="password" id="passwordInput" placeholder="Password della redazione" autocomplete="current-password" required autofocus />
+          <button type="submit" class="btn btn-primary" id="loginSubmit" style="width:100%;margin-top:16px">Accedi</button>
+        </form>
+      </section>
+
+      <section id="listView" style="display:none">
+        <div class="row-between">
+          <h1 class="page-title">Articoli</h1>
+          <button id="newBtn" class="btn btn-primary">+ Nuovo articolo</button>
+        </div>
+        <div id="articlesList" class="article-list"></div>
+        <p class="muted" style="margin-top:24px">Una volta pubblicati, gli articoli vengono pubblicati online su <a href="https://www.delexcapital.com/risorse/" target="_blank" rel="noopener">www.delexcapital.com/risorse/</a> in circa 1 minuto</p>
+      </section>
+
+      <section id="editorView" style="display:none">
+        <div class="row-between">
+          <button id="backBtn" class="btn btn-secondary btn-sm">← Tutti gli articoli</button>
+          <a id="liveLink" href="#" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="display:none">Vedi sul sito ↗</a>
+        </div>
+        <form id="editorForm" class="card">
+          <label for="titleInput">Titolo</label>
+          <input type="text" id="titleInput" required placeholder="Es. Le prospettive del mercato M&A italiano" />
+
+          <label for="dateInput">Data di pubblicazione</label>
+          <input type="date" id="dateInput" required />
+
+          <label for="excerptInput">Abstract <span class="hint">Breve riassunto mostrato nell’elenco articoli</span></label>
+          <textarea id="excerptInput" rows="2" placeholder="Riassunto in una o due frasi"></textarea>
+
+          <label>Immagine di copertina <span class="hint">Opzionale, JPG/PNG/WebP fino a 6 MB</span></label>
+          <input type="file" id="imageFile" accept="image/jpeg,image/png,image/webp,image/gif" />
+          <div style="display:flex;gap:10px;margin-top:8px">
+            <input type="text" id="imageUrl" placeholder="Oppure incolla l’indirizzo URL dell’immagine" />
+          </div>
+          <div id="coverPreviewBox" class="cover-preview" style="display:none">
+            <img id="coverPreviewImg" src="" alt="Anteprima copertina" />
+            <button type="button" id="removeImageBtn" class="btn btn-secondary btn-sm">Rimuovi immagine</button>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="draftInput" />
+            Bozza — non pubblicare ancora sul sito
+          </label>
+
+          <div class="tabs">
+            <button type="button" class="tab active" id="tabEdit">Scrivi</button>
+            <button type="button" class="tab" id="tabPreview">Anteprima</button>
+          </div>
+          <div id="editPane" style="margin-top:12px">
+            <div class="toolbar">
+              <button type="button" data-md="bold">Grassetto</button>
+              <button type="button" data-md="italic">Corsivo</button>
+              <button type="button" data-md="h2">Titolo sezione</button>
+              <button type="button" data-md="h3">Sottotitolo</button>
+              <button type="button" data-md="ul">Elenco puntato</button>
+              <button type="button" data-md="quote">Citazione</button>
+              <button type="button" data-md="link">Link</button>
+            </div>
+            <textarea id="bodyInput" class="body" placeholder="Scrivi qui il testo dell’articolo…"></textarea>
+            <p class="muted">Suggerimento: premi Invio due volte per andare a capo con un nuovo paragrafo</p>
+          </div>
+          <div id="previewPane" class="preview" style="display:none"></div>
+
+          <div class="editor-actions">
+            <div class="left">
+              <a id="linkedinShare" class="btn btn-secondary" href="#" target="_blank" rel="noopener" style="display:none">Condividi su LinkedIn ↗</a>
+            </div>
+            <div class="right">
+              <button type="submit" data-publish="false" class="btn btn-secondary">Salva bozza</button>
+              <button type="submit" data-publish="true" class="btn btn-primary">Pubblica sul sito</button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const alertBox = $("alert");
+      let articles = [];
+      let currentSlug = null;
+      let pendingPublish = true;
+
+      function showAlert(msg, type = "error") {
+        if (!msg) { alertBox.className = "alert"; alertBox.innerHTML = ""; return; }
+        alertBox.className = "alert " + type;
+        alertBox.innerHTML = msg;
+      }
+
+      function showView(name) {
+        $("loginView").style.display = name === "login" ? "block" : "none";
+        $("listView").style.display = name === "list" ? "block" : "none";
+        $("editorView").style.display = name === "editor" ? "block" : "none";
+        $("logoutBtn").style.display = name === "login" ? "none" : "inline-flex";
+        window.scrollTo(0, 0);
+      }
+
+      async function api(action, method = "GET", body) {
+        const res = await fetch("/api/cms?action=" + encodeURIComponent(action), {
+          method,
+          headers: {
+            ...(body ? { "Content-Type": "application/json" } : {}),
+            ...(method !== "GET" ? { "x-cms-request": "1" } : {}),
+          },
+          body: body ? JSON.stringify(body) : undefined,
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 401 && action !== "login") {
+          showView("login");
+          throw new Error(data.error || "Sessione scaduta, effettua di nuovo l'accesso");
+        }
+        if (!res.ok) throw new Error(data.error || "Errore di comunicazione con il server");
+        return data;
+      }
+
+      function formatDate(d) {
+        if (!d) return "";
+        const [y, m, day] = d.slice(0, 10).split("-");
+        return y && m && day ? `${day}/${m}/${y}` : d;
+      }
+
+      function escapeHtml(s) {
+        return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
+
+      function renderList() {
+        const box = $("articlesList");
+        if (!articles.length) {
+          box.innerHTML = '<div class="empty">Nessun articolo presente. Clicca su "+ Nuovo articolo" per iniziare.</div>';
+          return;
+        }
+        box.innerHTML = articles.map((a) => `
+          <div class="article-item">
+            <div>
+              <h3>${escapeHtml(a.title)}</h3>
+              <div class="meta">
+                <span class="badge ${a.draft ? "draft" : ""}">${a.draft ? "Bozza" : "Pubblicato"}</span>
+                <span>${formatDate(a.date)}</span>
+                ${a.excerpt ? `<span>— ${escapeHtml(a.excerpt.slice(0, 90))}${a.excerpt.length > 90 ? "…" : ""}</span>` : ""}
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-shrink:0">
+              <button type="button" class="btn btn-secondary btn-sm" data-edit="${escapeHtml(a.slug)}">Modifica</button>
+              <button type="button" class="btn btn-danger" data-del="${escapeHtml(a.slug)}">Elimina</button>
+            </div>
+          </div>
+        `).join("");
+
+        box.querySelectorAll("[data-edit]").forEach((b) => b.addEventListener("click", () => {
+          const a = articles.find((x) => x.slug === b.dataset.edit);
+          if (a) openEditor(a);
+        }));
+        box.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", async () => {
+          const a = articles.find((x) => x.slug === b.dataset.del);
+          if (!a) return;
+          if (!window.confirm(`Eliminare definitivamente l’articolo "${a.title}"?`)) return;
+          b.disabled = true;
+          try {
+            await api("delete", "POST", { slug: a.slug });
+            articles = articles.filter((x) => x.slug !== a.slug);
+            renderList();
+            showAlert("Articolo eliminato. La rimozione dal sito sarà visibile entro circa 1 minuto", "success");
+          } catch (err) {
+            showAlert(escapeHtml(err.message));
+          }
+        }));
+      }
+
+      async function loadList() {
+        showAlert("");
+        const data = await api("list", "GET");
+        articles = data.articles || [];
+        renderList();
+        showView("list");
+      }
+
+      function updateLiveLinks() {
+        const slug = currentSlug;
+        if (slug && !$("draftInput").checked) {
+          const url = "https://www.delexcapital.com/risorse/approfondimenti/" + encodeURIComponent(slug) + "/";
+          $("liveLink").href = url;
+          $("liveLink").style.display = "inline-flex";
+          $("linkedinShare").href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(url);
+          $("linkedinShare").style.display = "inline-flex";
+        } else {
+          $("liveLink").style.display = "none";
+          $("linkedinShare").style.display = "none";
+        }
+      }
+
+      function openEditor(a) {
+        currentSlug = a ? a.slug : null;
+        $("titleInput").value = a ? a.title : "";
+        $("dateInput").value = a && a.date ? a.date.slice(0, 10) : new Date().toISOString().slice(0, 10);
+        $("excerptInput").value = a ? a.excerpt : "";
+        $("imageUrl").value = a && a.image ? a.image : "";
+        $("draftInput").checked = a ? a.draft : false;
+        $("bodyInput").value = a ? a.body : "";
+        $("imageFile").value = "";
+        updateCoverPreview();
+        updateLiveLinks();
+        switchTab("edit");
+        showAlert("");
+        showView("editor");
+      }
+
+      function switchTab(which) {
+        const isEdit = which === "edit";
+        $("tabEdit").classList.toggle("active", isEdit);
+        $("tabPreview").classList.toggle("active", !isEdit);
+        $("editPane").style.display = isEdit ? "block" : "none";
+        $("previewPane").style.display = isEdit ? "none" : "block";
+        if (!isEdit) $("previewPane").innerHTML = renderMarkdownPreview($("bodyInput").value);
+      }
+
+      function inlineMd(s) {
+        return escapeHtml(s)
+          .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+          .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+          .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]*)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+      }
+
+      function renderMarkdownPreview(md) {
+        const lines = String(md || "").split(/\r?\n/);
+        let html = "", inList = false;
+        for (const line of lines) {
+          const t = line.trim();
+          if (t.startsWith("- ")) {
+            if (!inList) { html += "<ul>"; inList = true; }
+            html += "<li>" + inlineMd(t.slice(2)) + "</li>";
+            continue;
+          }
+          if (inList) { html += "</ul>"; inList = false; }
+          if (!t) continue;
+          if (t.startsWith("### ")) html += "<h3>" + inlineMd(t.slice(4)) + "</h3>";
+          else if (t.startsWith("## ")) html += "<h2>" + inlineMd(t.slice(3)) + "</h2>";
+          else if (t.startsWith("> ")) html += "<blockquote>" + inlineMd(t.slice(2)) + "</blockquote>";
+          else html += "<p>" + inlineMd(t) + "</p>";
+        }
+        if (inList) html += "</ul>";
+        return html || '<span class="muted">Nessun testo da mostrare nell’anteprima</span>';
+      }
+
+      function updateCoverPreview() {
+        const url = $("imageUrl").value.trim();
+        $("coverPreviewBox").style.display = url ? "flex" : "none";
+        if (url) $("coverPreviewImg").src = url;
+      }
+
+      document.querySelectorAll("[data-publish]").forEach((btn) => {
+        btn.addEventListener("click", () => { pendingPublish = btn.dataset.publish === "true"; });
+      });
+
+      $("loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = $("loginSubmit");
+        btn.disabled = true;
+        showAlert("");
+        try {
+          await api("login", "POST", { password: $("passwordInput").value });
+          $("passwordInput").value = "";
+          await loadList();
+        } catch (err) {
+          showAlert(escapeHtml(err.message));
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      $("logoutBtn").addEventListener("click", async () => {
+        try { await api("logout", "POST", {}); } catch {}
+        showAlert("");
+        showView("login");
+      });
+
+      $("newBtn").addEventListener("click", () => openEditor(null));
+      $("backBtn").addEventListener("click", () => loadList().catch((err) => showAlert(escapeHtml(err.message))));
+      $("tabEdit").addEventListener("click", () => switchTab("edit"));
+      $("tabPreview").addEventListener("click", () => switchTab("preview"));
+      $("imageUrl").addEventListener("input", updateCoverPreview);
+      $("draftInput").addEventListener("change", updateLiveLinks);
+      $("removeImageBtn").addEventListener("click", () => { $("imageUrl").value = ""; updateCoverPreview(); });
+
+      $("imageFile").addEventListener("change", async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        showAlert("Caricamento immagine in corso…", "success");
+        try {
+          const dataUrl = await new Promise((resolve, reject) => {
+            const r = new FileReader();
+            r.onload = () => resolve(r.result);
+            r.onerror = reject;
+            r.readAsDataURL(file);
+          });
+          const base64 = String(dataUrl).split(",")[1];
+          const res = await api("image", "POST", { filename: file.name, dataBase64: base64 });
+          $("imageUrl").value = res.url;
+          updateCoverPreview();
+          showAlert("Immagine caricata correttamente", "success");
+        } catch (err) {
+          showAlert(escapeHtml(err.message));
+        }
+      });
+
+      document.querySelectorAll("[data-md]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ta = $("bodyInput");
+          const start = ta.selectionStart, end = ta.selectionEnd;
+          const sel = ta.value.slice(start, end) || "testo";
+          const type = btn.dataset.md;
+          let insert = sel, cursorOffset = null;
+          if (type === "bold") insert = `**${sel}**`;
+          else if (type === "italic") insert = `*${sel}*`;
+          else if (type === "h2") insert = `\n\n## ${sel}\n\n`;
+          else if (type === "h3") insert = `\n\n### ${sel}\n\n`;
+          else if (type === "ul") insert = `\n\n- ${sel}\n- `;
+          else if (type === "quote") insert = `\n\n> ${sel}\n\n`;
+          else if (type === "link") { insert = `[${sel}](https://)`; cursorOffset = insert.length - 1; }
+          ta.value = ta.value.slice(0, start) + insert + ta.value.slice(end);
+          ta.focus();
+          const pos = cursorOffset !== null ? start + cursorOffset : start + insert.length;
+          ta.setSelectionRange(pos, pos);
+        });
+      });
+
+      $("editorForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const saveDraft = pendingPublish ? false : true;
+        const btns = e.target.querySelectorAll('button[type="submit"]');
+        btns.forEach((b) => (b.disabled = true));
+        showAlert("Salvataggio in corso…", "success");
+        try {
+          const payload = {
+            originalSlug: currentSlug,
+            title: $("titleInput").value,
+            date: $("dateInput").value,
+            excerpt: $("excerptInput").value,
+            image: $("imageUrl").value.trim(),
+            draft: saveDraft ? true : $("draftInput").checked,
+            body: $("bodyInput").value,
+          };
+          const res = await api("save", "POST", payload);
+          currentSlug = res.slug;
+          $("draftInput").checked = payload.draft;
+          updateLiveLinks();
+          const liveMsg = payload.draft
+            ? "Bozza salvata. Non è ancora visibile sul sito"
+            : 'Articolo pubblicato. Sarà online su <a href="https://www.delexcapital.com/risorse/" target="_blank" rel="noopener">delexcapital.com/risorse</a> entro circa 1 minuto. Puoi condividerlo su LinkedIn con il pulsante qui sotto';
+          showAlert(liveMsg, "success");
+        } catch (err) {
+          showAlert(escapeHtml(err.message));
+        } finally {
+          btns.forEach((b) => (b.disabled = false));
+        }
+      });
+
+      (async () => {
+        try {
+          await loadList();
+        } catch {
+          showView("login");
+        }
+      })();
+    </script>
   </body>
 </html>
