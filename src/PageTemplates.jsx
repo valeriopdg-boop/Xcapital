@@ -188,7 +188,7 @@ export function HomePage() {
           <div className="button-row"><Link className="button button-primary" href="/prenota/">Prenota una call gratuita <ArrowRight aria-hidden="true" /></Link><Link className="text-link" href="/servizi/">Scopri i servizi <ArrowRight aria-hidden="true" /></Link></div>
           <Link className="scroll-cue" href="#valori"><ArrowDown aria-hidden="true" /> Scorri</Link>
         </div>
-        <figure className="hero-media"><img src="/assets/hero-team.webp" alt="Un confronto tra i senior advisor Delex Capital" /><figcaption>Connecting opportunities.<br />Creating value.</figcaption></figure>
+        <figure className="hero-media"><img src="/assets/hero-team.webp" alt="Un confronto tra i senior advisor Delex Capital" /><figcaption>Connecting opportunities<br />Creating value</figcaption></figure>
       </section>
 
       <section className="proof-strip" id="valori" aria-label="I nostri valori">
