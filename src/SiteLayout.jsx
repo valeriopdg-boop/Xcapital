@@ -38,7 +38,7 @@ function DesktopNavigation() {
 
   return (
     <nav className="primary-nav" aria-label="Navigazione principale">
-      <Link href="/chi-siamo/">Chi siamo</Link>
+      <Link href="/chi-siamo/#advisory-board">Chi siamo</Link>
       <button
         type="button"
         aria-expanded={megaOpen}
@@ -88,7 +88,7 @@ function DesktopNavigation() {
 function MobileNavigation({ open, onNavigate }) {
   return (
     <nav id="primary-navigation" className={open ? "primary-nav is-open" : "primary-nav"} aria-label="Navigazione principale">
-      <Link href="/chi-siamo/" onClick={onNavigate}>Chi siamo</Link>
+      <Link href="/chi-siamo/#advisory-board" onClick={onNavigate}>Chi siamo</Link>
       <details style={{ borderBottom: "1px solid rgba(255,255,255,.12)" }}>
         <summary style={{ padding: "17px 4px", color: "#e7edf2", cursor: "pointer", fontSize: 16 }}>Servizi</summary>
         <div style={{ padding: "0 0 14px 15px" }}>
