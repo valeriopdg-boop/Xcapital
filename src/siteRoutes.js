@@ -366,9 +366,11 @@ export const processes = operatingModel;
 export const companyDetails = {
   brandName: "Delex Capital",
   legalName: "Delex Capital S.r.l.",
-  address: "Via Creta, 26 – 25124 Brescia",
+  address: "Corso Martiri della Libertà, 23 – 25122 Brescia (BS)",
+  addressFidenza: "Via G. Ferraris, 13 – 43036 Fidenza (PR)",
   offices: "Brescia · Fidenza",
-  vat: "",
+  vat: "04214910988",
+  sdi: "E06UCUD",
   phone: "+39 030 2423238",
   phoneHref: "tel:+390302423238",
   email: "info@delexcapital.com",

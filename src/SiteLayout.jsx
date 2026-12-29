@@ -158,7 +158,7 @@ export function SiteLayout({ children }) {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>{companyDetails.legalName}{companyDetails.vat ? ` · P.IVA ${companyDetails.vat}` : ""} · {companyDetails.address} · Fidenza</span>
+          <span>{companyDetails.legalName} · {companyDetails.address} · {companyDetails.addressFidenza} · P.IVA e C.F. {companyDetails.vat} · SDI {companyDetails.sdi}</span>
           <span><a href={companyDetails.phoneHref}>{companyDetails.phone}</a> · <a href={companyDetails.emailHref}>{companyDetails.email}</a></span>
           <span>© 2026 {companyDetails.legalName}</span>
         </div>
