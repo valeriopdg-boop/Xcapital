@@ -9,7 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SITE_ORIGIN = "https://xcapital-ivory.vercel.app";
+const SITE_ORIGIN = "https://www.delexcapital.com";
 
 const { serviceHubs, transactions } = await import(path.join(root, "src", "siteRoutes.js"));
 const articles = JSON.parse(readFileSync(path.join(root, "src", "generated", "articles.json"), "utf8"));

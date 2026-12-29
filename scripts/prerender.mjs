@@ -11,7 +11,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const clientDir = path.join(root, "dist", "client");
 const template = readFileSync(path.join(clientDir, "index.html"), "utf8");
-const SITE_ORIGIN = "https://xcapital-ivory.vercel.app";
+const SITE_ORIGIN = "https://www.delexcapital.com";
 
 const { render, routes, pageMeta, serviceHubs } = await import(pathToFileURL(path.join(root, "dist", "ssr", "entry-server.js")).href);
 
