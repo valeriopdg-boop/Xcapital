@@ -393,13 +393,13 @@ export const advisoryBoard = [
     name: "Fabio Carretta",
     role: "Managing Partner",
     image: "/assets/team/fabio-carretta.jpg?v=3",
-    linkedin: null,
+    linkedin: "https://www.linkedin.com/in/fabio-carretta-74441871/",
   },
   {
     name: "Barbara Di Giovanni",
     role: "Compliance e Investor Relations",
     image: "/assets/team/barbara-di-giovanni.jpg",
-    linkedin: null,
+    linkedin: "https://www.linkedin.com/in/barbara-di-giovanni-7b14495a/",
   },
   {
     name: "Anna Roberta Baj",
@@ -411,8 +411,8 @@ export const advisoryBoard = [
   {
     name: "Domenico Cioffi",
     role: "Advisory Board",
-    image: "/assets/team/domenico-cioffi.jpg",
-    linkedin: null,
+    image: "/assets/team/domenico-cioffi.jpg?v=2",
+    linkedin: "https://www.linkedin.com/in/domenico-cioffi-ab4829175/",
   },
 ];
 
