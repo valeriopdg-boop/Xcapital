@@ -10,7 +10,7 @@
 backend:
   name: github
   repo: valeriopdg-boop/Xcapital
-  branch: delex-brand-realignment
+  branch: main
   base_url: https://www.delexcapital.com
   auth_endpoint: /api/auth
 
