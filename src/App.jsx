@@ -1,72 +1,77 @@
 import { useEffect } from "react";
 import {
   AboutPage,
+  ArticlePage,
   ContactPage,
-  DetailPage,
+  GraziePage,
   HomePage,
   HubPage,
-  InsightPage,
   LegalPage,
   NotFoundPage,
+  RassegnaStampaPage,
+  RisorsePage,
   ServicesPage,
   TrackRecordPage,
   XCapitalPointPage,
 } from "./PageTemplates.jsx";
 import { SiteLayout } from "./SiteLayout.jsx";
 import { useClientLocation } from "./router.jsx";
-import { detailPages, normalizePath, serviceHubs } from "./siteRoutes.js";
+import { pageMeta } from "./pageMeta.js";
+import { normalizePath, serviceHubs } from "./siteRoutes.js";
 
-const titles = {
-  "/": "XCapital | Strategia, capitale, persone",
-  "/chi-siamo/": "Chi siamo | XCapital",
-  "/services/": "Services | XCapital",
-  "/track-record/": "Track Record | XCapital",
-  "/insight/": "Insight e Risorse | XCapital",
-  "/education/": "Pubblicazioni | XCapital",
-  "/category/press/": "Blog e News | XCapital",
-  "/webinar/": "Webinar | XCapital",
-  "/contatti/": "Contatti | XCapital",
-  "/prenota/": "Prenota una call | XCapital",
-  "/privacy-policy/": "Privacy Policy | XCapital",
-  "/cookie-policy/": "Cookie Policy | XCapital",
-  "/xcapital-point/": "XCapital Point",
-};
-
-const descriptions = {
-  "/": "XCapital affianca imprenditori e manager con advisory strategico, finanziario e operativo.",
-  "/chi-siamo/": "Approccio, esperienza e metodo del team XCapital.",
-  "/services/": "I services XCapital per operazioni straordinarie, capitale, M&A, private equity e valutazione d’impresa.",
-  "/track-record/": "L'archivio delle operazioni XCapital pubblicabili dopo verifica e autorizzazione.",
-  "/insight/": "Analisi, risorse e approfondimenti di XCapital.",
-  "/contatti/": "Contatta XCapital per un primo confronto sul tuo progetto.",
-  "/prenota/": "Richiedi un primo confronto con il team XCapital.",
-  "/privacy-policy/": "Informazioni sul trattamento dei dati personali nel sito XCapital.",
-  "/cookie-policy/": "Informazioni sull'uso di cookie e tecnologie analoghe nel sito XCapital.",
+// Redirect lato client dagli indirizzi precedenti (i 301 SEO sono in vercel.json).
+const LEGACY_REDIRECTS = {
+  "/services/": "/servizi/",
+  "/ma-advisory/": "/servizi/fusioni-acquisizioni/",
+  "/corporate-finance/": "/servizi/finanza-raccolta-capitali/",
+  "/real-estate/": "/servizi/immobiliare/",
+  "/energy-infrastructure/": "/servizi/energia-infrastrutture/",
+  "/strategic-advisory/": "/servizi/advisory-strategico/",
+  "/growth-venture/": "/servizi/crescita-startup/",
+  "/insight/": "/risorse/",
+  "/insight/2024-11-15-adattamento-analisi-startup/": "/risorse/approfondimenti/adattamento-analisi-startup/",
+  "/insight/2024-09-25-safe-per-pmi-innovative/": "/risorse/approfondimenti/safe-per-pmi-innovative/",
+  "/education/": "/risorse/",
+  "/category/press/": "/risorse/",
+  "/webinar/": "/risorse/",
+  "/track-record/industrial-sell-side/": "/track-record/#mandati-in-corso",
+  "/track-record/strategic-buy-side/": "/track-record/#mandati-in-corso",
+  "/track-record/hospitality-asset-sale/": "/track-record/#mandati-in-corso",
+  "/track-record/energy-project-financing/": "/track-record/#mandati-in-corso",
+  "/track-record/growth-capital-round/": "/track-record/#mandati-in-corso",
+  "/track-record/iride-acque-secondo-round/": "/track-record/iride-acque-2-round/",
+  "/track-record/iride-acque-primo-round/": "/track-record/iride-acque-1-round/",
+  "/track-record/socopet-terzo-round/": "/track-record/socopet-3-round/",
+  "/track-record/socopet-secondo-round/": "/track-record/socopet-2-round/",
+  "/track-record/wearena-secondo-round/": "/track-record/wearena-2-round/",
+  "/track-record/royal-primo-round/": "/track-record/royal-1-round/",
+  "/track-record/ellemme-minibond-uno/": "/track-record/ellemme-minibond-1-milione/",
+  "/track-record/ellemme-minibond-cinque/": "/track-record/ellemme-minibond-5-milioni/",
 };
 
 function resolvePage(pathname) {
   const path = normalizePath(pathname);
   if (path === "/") return { key: "home", element: <HomePage /> };
   if (path === "/chi-siamo/") return { key: "about", element: <AboutPage /> };
-  if (path === "/services/") return { key: "services", element: <ServicesPage /> };
+  if (path === "/servizi/") return { key: "servizi", element: <ServicesPage /> };
 
   const hub = serviceHubs.find((item) => item.path === path);
   if (hub) return { key: hub.path, element: <HubPage hub={hub} /> };
-
-  const detail = detailPages.find((item) => item.path === path);
-  if (detail) return { key: detail.path, element: <DetailPage page={detail} /> };
 
   if (path === "/track-record/") return { key: path, element: <TrackRecordPage /> };
   if (path.startsWith("/track-record/") && path.split("/").filter(Boolean).length === 2) {
     return { key: path, element: <TrackRecordPage slug={path.split("/").filter(Boolean)[1]} /> };
   }
 
-  if (path === "/insight/") return { key: path, element: <InsightPage /> };
-  if (path === "/education/") return { key: path, element: <InsightPage active="education" /> };
-  if (path === "/category/press/") return { key: path, element: <InsightPage active="press" /> };
-  if (path === "/webinar/") return { key: path, element: <InsightPage active="webinar" /> };
+  if (path === "/risorse/") return { key: path, element: <RisorsePage /> };
+  if (path === "/risorse/rassegna-stampa/") return { key: path, element: <RassegnaStampaPage /> };
+  if (path.startsWith("/risorse/approfondimenti/") && path.split("/").filter(Boolean).length === 3) {
+    return { key: path, element: <ArticlePage slug={path.split("/").filter(Boolean)[2]} /> };
+  }
+
   if (path === "/contatti/") return { key: path, element: <ContactPage /> };
   if (path === "/prenota/") return { key: path, element: <ContactPage booking /> };
+  if (path === "/prenota/grazie/") return { key: path, element: <GraziePage /> };
   if (path === "/privacy-policy/") return { key: path, element: <LegalPage type="privacy" /> };
   if (path === "/cookie-policy/") return { key: path, element: <LegalPage type="cookie" /> };
   if (path === "/xcapital-point/") return { key: path, element: <XCapitalPointPage /> };
@@ -74,20 +79,43 @@ function resolvePage(pathname) {
   return { key: "404", element: <NotFoundPage />, notFound: true };
 }
 
-export function App() {
-  const location = useClientLocation();
+export function App({ initialPath }) {
+  const location = useClientLocation(initialPath);
   const pathname = location.split(/[?#]/)[0];
-  const page = resolvePage(pathname);
+  const legacyTarget = LEGACY_REDIRECTS[normalizePath(pathname)];
+  const effectivePath = legacyTarget ? legacyTarget.split("#")[0] : pathname;
+  const page = resolvePage(effectivePath);
 
   useEffect(() => {
-    const path = normalizePath(pathname);
-    const hub = serviceHubs.find((item) => item.path === path);
-    const detail = detailPages.find((item) => item.path === path);
-    document.title = titles[path] || (hub ? `${hub.label} | XCapital` : detail ? `${detail.title} | XCapital` : path.startsWith("/track-record/") ? "Operazione | XCapital" : "Pagina non trovata | XCapital");
+    if (legacyTarget && typeof window !== "undefined") {
+      window.history.replaceState({}, "", legacyTarget);
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    }
+  }, [legacyTarget]);
+
+  useEffect(() => {
+    const meta = pageMeta(effectivePath);
+    document.title = meta.title;
     const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) metaDescription.setAttribute("content", descriptions[path] || hub?.description || detail?.description || "Services integrati per le decisioni strategiche dell'impresa.");
+    if (metaDescription) metaDescription.setAttribute("content", meta.description);
     document.documentElement.dataset.routeStatus = page.notFound ? "404" : "200";
-  }, [page.notFound, pathname]);
+  }, [page.notFound, effectivePath]);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const sections = document.querySelectorAll("main section");
+    sections.forEach((section, index) => { if (index > 0) section.classList.add("reveal"); });
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { rootMargin: "0px 0px -12% 0px" });
+    sections.forEach((section) => { if (section.classList.contains("reveal")) observer.observe(section); });
+    return () => observer.disconnect();
+  }, [pathname]);
 
   return <SiteLayout><div key={page.key}>{page.element}</div></SiteLayout>;
 }
