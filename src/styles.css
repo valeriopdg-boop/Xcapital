@@ -18,7 +18,7 @@ h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; }
 .brand { color: white; text-decoration: none; display: inline-flex; align-items: center; flex: 0 0 auto; }
 .brand-logo { width: 72px; height: 69px; object-fit: contain; }
 .brand-logo-footer { width: 68px; height: 65px; }
-.primary-nav { display: flex; align-items: center; gap: clamp(20px, 2.3vw, 38px); }
+.primary-nav { display: flex; align-items: center; gap: clamp(15px, 1.65vw, 28px); }
 .primary-nav > a:not(.button) { color: #e7edf2; text-decoration: none; font-size: 14px; }
 .primary-nav > a:not(.button):hover { color: white; }
 .menu-toggle { display: none; color: white; border: 0; background: transparent; min-width: 44px; min-height: 44px; }

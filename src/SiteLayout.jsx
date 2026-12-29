@@ -39,6 +39,7 @@ function DesktopNavigation() {
   return (
     <nav className="primary-nav" aria-label="Navigazione principale">
       <Link href="/chi-siamo/#advisory-board">Chi siamo</Link>
+      <Link href="/chi-siamo/#partnership">Partnership</Link>
       <button
         type="button"
         aria-expanded={megaOpen}
@@ -89,6 +90,7 @@ function MobileNavigation({ open, onNavigate }) {
   return (
     <nav id="primary-navigation" className={open ? "primary-nav is-open" : "primary-nav"} aria-label="Navigazione principale">
       <Link href="/chi-siamo/#advisory-board" onClick={onNavigate}>Chi siamo</Link>
+      <Link href="/chi-siamo/#partnership" onClick={onNavigate}>Partnership</Link>
       <details style={{ borderBottom: "1px solid rgba(255,255,255,.12)" }}>
         <summary style={{ padding: "17px 4px", color: "#e7edf2", cursor: "pointer", fontSize: 16 }}>Servizi</summary>
         <div style={{ padding: "0 0 14px 15px" }}>
@@ -146,6 +148,7 @@ export function SiteLayout({ children }) {
           </Link>
           <nav className="footer-nav" aria-label="Navigazione a piè di pagina">
             <Link href="/chi-siamo/#advisory-board">Chi siamo</Link>
+            <Link href="/chi-siamo/#partnership">Partnership</Link>
             <Link href="/servizi/">Servizi</Link>
             <Link href="/track-record/">Track Record</Link>
             <Link href="/risorse/">Risorse</Link>
