@@ -404,7 +404,7 @@ export const advisoryBoard = [
   {
     name: "Anna Roberta Baj",
     role: "Advisory Board",
-    image: "/assets/team/anna-roberta-baj.jpg?v=5",
+    image: "/assets/team/anna-roberta-baj.jpg?v=6",
     linkedin: "https://www.linkedin.com/in/anna-roberta-baj-870788a8/",
   },
   {
