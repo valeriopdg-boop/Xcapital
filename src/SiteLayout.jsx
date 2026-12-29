@@ -159,7 +159,7 @@ export function SiteLayout({ children }) {
         </div>
         <div className="footer-bottom">
           <span>{companyDetails.legalName} · {companyDetails.address} · {companyDetails.addressFidenza} · P.IVA e C.F. {companyDetails.vat} · SDI {companyDetails.sdi}</span>
-          <span><a href={companyDetails.phoneHref}>{companyDetails.phone}</a> · <a href={companyDetails.emailHref}>{companyDetails.email}</a></span>
+          <span><a href={companyDetails.emailHref}>{companyDetails.email}</a></span>
           <span>© 2026 {companyDetails.legalName}</span>
         </div>
       </footer>

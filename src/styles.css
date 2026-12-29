@@ -130,7 +130,7 @@ h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; }
 .publication-card span { display: inline-flex; gap: 10px; align-items: center; color: var(--blue); font-weight: 600; font-size: 13px; }
 .publication-card:hover, .publication-card:focus-visible { border-color: var(--blue); background: var(--blue-light); }
 
-.contact-details { max-width: 920px; margin: 0 0 42px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); background: white; font-style: normal; }
+.contact-details { max-width: 920px; margin: 0 0 42px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line); background: white; font-style: normal; }
 .contact-details > * { min-height: 110px; padding: 24px; display: flex; flex-direction: column; gap: 8px; justify-content: center; border-right: 1px solid var(--line); text-decoration: none; }
 .contact-details > *:last-child { border-right: 0; }
 .contact-details span { color: var(--blue); font-size: 11px; text-transform: uppercase; letter-spacing: .14em; }

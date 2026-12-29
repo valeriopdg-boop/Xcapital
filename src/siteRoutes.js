@@ -371,8 +371,6 @@ export const companyDetails = {
   offices: "Brescia · Fidenza",
   vat: "04214910988",
   sdi: "E06UCUD",
-  phone: "+39 030 2423238",
-  phoneHref: "tel:+390302423238",
   email: "info@delexcapital.com",
   emailHref: "mailto:info@delexcapital.com",
   website: "www.delexcapital.com",
