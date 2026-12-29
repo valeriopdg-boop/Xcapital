@@ -588,7 +588,38 @@ export function AboutPage() {
       <section className="people-section light-section" aria-labelledby="squadra-title"><div className="section-heading"><div><p className="eyebrow">La nostra squadra</p><h2 id="squadra-title">Un modello di esecuzione integrata</h2><p>Dietro ogni mandato, un team che combina ruoli e competenze complementari</p></div></div><div className="roles-grid">{squadraRoles.map((role) => <article className="competency" key={role}><CheckCircle size={32} weight="light" aria-hidden="true" /><h3>{role}</h3></article>)}</div></section>
       <section className="values-section light-section" aria-labelledby="values-title"><div className="section-heading"><div><p className="eyebrow">Principi cardine</p><h2 id="values-title">I valori che guidano il lavoro</h2><p>Indipendenza, riservatezza e orientamento ai risultati nelle relazioni con clienti e partner</p></div></div><div className="values-grid">{values.map(([title, description], index) => <article key={title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{description}</p></article>)}</div></section>
       <section className="quote-section light-section"><blockquote className="testimonial"><p>Non ci limitiamo a trovare opportunità. Costruiamo le condizioni per trasformarle in risultati</p><cite>Delex Capital</cite></blockquote></section>
-      <section className="xpoint-section light-section" aria-labelledby="xpoint-title"><div className="section-heading"><div><p className="eyebrow">Programma di affiliazione</p><h2 id="xpoint-title">Una rete vicina alle imprese</h2><p>Il programma territoriale e di affiliazione di Delex Capital</p></div><Link className="button button-primary" href="/xcapital-point/">Scopri il programma <ArrowRight aria-hidden="true" /></Link></div></section>
+            <section className="partnership-section light-section" id="partnership" aria-labelledby="partnership-title">
+        <div className="section-heading"><div><p className="eyebrow">Partnership</p><h2 id="partnership-title">Professionisti al fianco dell’impresa</h2><p>Accanto all’advisory finanziaria e strategica di Delex Capital, una collaborazione stabile con un studio legale specializzato per coprire ogni esigenza giuridica delle imprese</p></div></div>
+        <div className="partnership-card">
+          <div className="partnership-info">
+            <p className="eyebrow">Studio legale partner · Brescia</p>
+            <h3>Studio Nicola Perrotti</h3>
+            <p className="partnership-lead">Assistenza legale completa per imprenditori, società e gruppi: un punto di riferimento giuridico integrato alle fasi decisive di crescita, acquisizione e passaggio generazionale</p>
+            <p className="partnership-address">Corso Martiri della Libertà, 23 – 25122 Brescia</p>
+            <Link className="text-link dark-link" href="/servizi/advisory-strategico/">Scopri la sinergia con Advisory strategico <ArrowRight aria-hidden="true" /></Link>
+          </div>
+          <div className="partnership-services">
+            <p className="eyebrow">Aree di assistenza legale</p>
+            <ul className="legal-areas">
+              {[
+                "M&A: acquisto e vendita di aziende",
+                "Due Diligence legale",
+                "Privacy, GDPR e Compliance",
+                "Modello 231 e D.Lgs. 231/2001",
+                "Diritto societario e corporate",
+                "Contrattualistica commerciale e d’impresa",
+                "Governance e patti parasociali",
+                "Passaggi generazionali e riorganizzazioni",
+                "Consulenza legale continuativa per PMI",
+                "Contenzioso e tutela d’impresa",
+              ].map((area) => <li key={area}><CheckCircle size={20} weight="light" aria-hidden="true" /> {area}</li>)}
+            </ul>
+          </div>
+        </div>
+        <p className="partnership-note">I servizi di assistenza e consulenza legale sono resi in autonomia professionale dallo Studio Nicola Perrotti in collaborazione con Delex Capital</p>
+      </section>
+
+<section className="xpoint-section light-section" aria-labelledby="xpoint-title"><div className="section-heading"><div><p className="eyebrow">Programma di affiliazione</p><h2 id="xpoint-title">Una rete vicina alle imprese</h2><p>Il programma territoriale e di affiliazione di Delex Capital</p></div><Link className="button button-primary" href="/xcapital-point/">Scopri il programma <ArrowRight aria-hidden="true" /></Link></div></section>
       <ClosingCta />
     </>
   );

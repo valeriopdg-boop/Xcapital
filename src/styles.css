@@ -349,6 +349,17 @@ main section.reveal.is-visible { opacity: 1; transform: none; }
 .sidebar-related a:last-child { border-bottom: 0; }
 .sidebar-related a:hover { color: var(--blue); }
 
+/* Partnership (Chi siamo) */
+.partnership-section { padding-top: clamp(70px, 8vw, 115px); padding-bottom: clamp(70px, 8vw, 115px); border-top: 1px solid var(--line); }
+.partnership-card { max-width: 1320px; margin: 0 auto; padding: clamp(28px, 4vw, 52px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 80px); background: white; border: 1px solid var(--line); border-top: 3px solid var(--gold); }
+.partnership-info h3 { margin: 10px 0 16px; font-size: clamp(30px, 3.2vw, 44px); line-height: 1.05; }
+.partnership-lead { color: var(--muted); font-size: 16.5px; line-height: 1.65; margin-bottom: 22px; }
+.partnership-address { font-weight: 600; font-size: 14.5px; color: var(--ink); margin-bottom: 20px; }
+.legal-areas { margin: 16px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
+.legal-areas li { display: flex; align-items: flex-start; gap: 9px; font-size: 14px; line-height: 1.45; color: var(--ink); }
+.legal-areas svg { color: var(--blue); flex: 0 0 auto; margin-top: 1px; }
+.partnership-note { max-width: 1320px; margin: 18px auto 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+
 /* XCapital Point teaser (Chi siamo) */
 .xpoint-section { padding-top: clamp(60px, 7vw, 100px); padding-bottom: clamp(60px, 7vw, 100px); border-top: 1px solid var(--line); }
 .xpoint-section .section-heading { margin-bottom: 0; }
@@ -525,7 +536,7 @@ main section.reveal.is-visible { opacity: 1; transform: none; }
   .challenge-card:last-child { border-bottom: 0; }
   .award-grid, .transaction-grid, .people-grid, .values-grid, .publication-list, .contact-details, .transaction-detail { grid-template-columns: 1fr; }
   .pillars-grid, .di-benefits { grid-template-columns: 1fr; }
-  .intro-grid, .newsletter-grid, .hub-body { grid-template-columns: 1fr; }
+  .intro-grid, .newsletter-grid, .hub-body, .partnership-card { grid-template-columns: 1fr; }
   .hub-sidebar { position: static; }
   .hub-tr-grid { grid-template-columns: 1fr; }
   .awards-strip { flex-direction: column; align-items: flex-start; }
@@ -537,6 +548,7 @@ main section.reveal.is-visible { opacity: 1; transform: none; }
   .clients-grid { grid-template-columns: 1fr; }
   .clients-grid .competency:nth-child(n+4) { margin-top: -1px; }
   .board-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .legal-areas { grid-template-columns: 1fr; }
   .board-card h3 { font-size: 17px; }
   .board-card .board-card-link > div, .board-card > div { padding: 12px 14px; }
   .board-card .eyebrow { font-size: 10px; }
