@@ -140,25 +140,26 @@ export function SiteLayout({ children }) {
       <main id="main">{children}</main>
 
       <footer className="site-footer">
-        <Link className="brand" href="/" aria-label="Delex Capital homepage">
-          <img className="brand-logo brand-logo-footer" src="/assets/xcapital-logo.png" alt="Delex Capital" />
-        </Link>
-        <nav aria-label="Navigazione a piè di pagina">
-          <Link href="/chi-siamo/">Chi siamo</Link>
-          <Link href="/servizi/">Servizi</Link>
-          {serviceHubs.map((hub) => <Link key={hub.path} href={hub.path}>{hub.label}</Link>)}
-          <Link href="/track-record/">Track Record</Link>
-          <Link href="/risorse/">Risorse</Link>
-        </nav>
-        <div className="footer-meta">
-          <span>{companyDetails.legalName}{companyDetails.vat ? ` · P.IVA ${companyDetails.vat}` : ""}</span>
-          <span>Brescia, Via Creta, 26 – 25124 · Fidenza</span>
-          <a href={companyDetails.phoneHref}>{companyDetails.phone}</a>
-          <a href={companyDetails.emailHref}>{companyDetails.email}</a>
-          <a href={companyDetails.linkedinHref} target="_blank" rel="noreferrer" aria-label="Delex Capital su LinkedIn"><LinkedinLogo size={16} aria-hidden="true" /> LinkedIn</a>
-          <Link href="/privacy-policy/">Privacy Policy</Link>
-          <Link href="/cookie-policy/">Cookie Policy</Link>
-          <Link href="/contatti/">Contatti</Link>
+        <div className="footer-top">
+          <Link className="brand footer-brand" href="/" aria-label="Delex Capital homepage">
+            <img className="footer-logo" src="/assets/xcapital-logo.png" alt="Delex Capital" />
+          </Link>
+          <nav className="footer-nav" aria-label="Navigazione a piè di pagina">
+            <Link href="/chi-siamo/#advisory-board">Chi siamo</Link>
+            <Link href="/servizi/">Servizi</Link>
+            <Link href="/track-record/">Track Record</Link>
+            <Link href="/risorse/">Risorse</Link>
+            <Link href="/contatti/">Contatti</Link>
+          </nav>
+          <div className="footer-links-right">
+            <a href={companyDetails.linkedinHref} target="_blank" rel="noreferrer" aria-label="Delex Capital su LinkedIn"><LinkedinLogo size={15} weight="fill" aria-hidden="true" /> LinkedIn</a>
+            <Link href="/privacy-policy/">Privacy Policy</Link>
+            <Link href="/cookie-policy/">Cookie Policy</Link>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>{companyDetails.legalName}{companyDetails.vat ? ` · P.IVA ${companyDetails.vat}` : ""} · {companyDetails.address} · Fidenza</span>
+          <span><a href={companyDetails.phoneHref}>{companyDetails.phone}</a> · <a href={companyDetails.emailHref}>{companyDetails.email}</a></span>
           <span>© 2026 {companyDetails.legalName}</span>
         </div>
       </footer>
