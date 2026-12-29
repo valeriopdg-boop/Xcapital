@@ -407,7 +407,7 @@ export const advisoryBoard = [
     name: "Anna Roberta Baj",
     role: "Advisory Board",
     description: "Profilo in aggiornamento.",
-    image: null,
+    image: "/assets/team/anna-roberta-baj.jpg",
     linkedin: null,
   },
   {
