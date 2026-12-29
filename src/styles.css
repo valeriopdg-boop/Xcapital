@@ -398,6 +398,7 @@ main section.reveal.is-visible { opacity: 1; transform: none; }
 .board-card img, .board-photo-pending { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center top; display: block; }
 .board-photo-pending { display: grid; place-items: center; background: var(--blue-light); color: var(--blue); }
 .board-photo-lg { aspect-ratio: .85; }
+.person-card img.photo-sm, .board-card img.photo-sm { object-fit: contain; object-position: center; background: #ffffff; transform: scale(.8); }
 .board-card > div { padding: 20px; }
 .board-card h3 { margin: 4px 0 0; font-size: 24px; }
 .roles-grid { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }

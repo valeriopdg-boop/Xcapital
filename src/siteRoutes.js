@@ -407,14 +407,15 @@ export const advisoryBoard = [
     name: "Anna Roberta Baj",
     role: "Advisory Board",
     description: "Profilo in aggiornamento.",
-    image: "/assets/team/anna-roberta-baj.jpg?v=3",
+    image: "/assets/team/anna-roberta-baj.jpg?v=4",
+    photoSize: "sm",
     linkedin: null,
   },
   {
     name: "Domenico Cioffi",
     role: "Advisory Board",
     description: "Profilo in aggiornamento.",
-    image: null,
+    image: "/assets/team/domenico-cioffi.jpg",
     linkedin: null,
   },
 ];
