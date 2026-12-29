@@ -45,10 +45,13 @@ npm run test:sites
 
 ## Setup produzione (checklist lancio)
 
-1. **Form contatti** (`api/contact.js`): configurare su Vercel `BREVO_API_KEY`,
-   `CONTACT_TO_EMAIL` (destinatario) e `CONTACT_FROM_EMAIL` (mittente
-   verificato su Brevo). Senza queste variabili il form risponde con un
-   fallback che invita a scrivere a info@delexcapital.com.
+1. **Form contatti e newsletter**: ATTIVI. Su Vercel (env production) sono
+   configurati `BREVO_API_KEY`, `BREVO_NEWSLETTER_LIST_ID` (lista "Newsletter
+   sito delexcapital.com", ID 30 nella cartella "Sito web Delex Capital"),
+   `CONTACT_TO_EMAIL` (info@delexcapital.com) e `CONTACT_FROM_EMAIL`
+   (carretta@delexcapital.com, mittente verificato). Il blocco IP per le
+   chiavi API su Brevo è disattivato (necessario per gli IP dinamici di
+   Vercel). L'iscrizione è a consenso singolo con checkbox GDPR esplicita.
 2. **CMS redazione**: creare una GitHub OAuth App (callback
    `<dominio>/api/callback`), impostare `GITHUB_CLIENT_ID` e
    `GITHUB_CLIENT_SECRET` su Vercel e aggiornare `base_url` in
