@@ -36,6 +36,16 @@ condivisione con il link precompilato (fase 1). La pubblicazione automatica
 sulla pagina aziendale via LinkedIn Posts API è la fase 2 e richiede un'app
 LinkedIn con scope `w_organization_social`.
 
+
+## Pubblicazione in produzione (dominio definitivo)
+
+- **Dominio**: `https://www.delexcapital.com` (hosting su Vercel, DNS su Aruba — non cambiare nameserver o record MX, la posta Outlook resta su Microsoft 365).
+- **Branch di produzione**: `main`. Ogni push o commit fatto dall'area redazione su `main` pubblica automaticamente il sito su Vercel in circa 1 minuto, **senza bisogno di Kimi o del computer di sviluppo**.
+- **Area redazione online (per Delex)**: aprire `https://www.delexcapital.com/admin/` da qualsiasi PC o browser → cliccare **"Accedi con GitHub"** con un account GitHub che è stato aggiunto come *Collaborator* al repository `valeriopdg-boop/Xcapital` (permesso *Write*). Gli articoli si scrivono in italiano nell'editor visuale e si pubblicano premendo **Publish**: entrano nella sezione Risorse del sito sotto `/risorse/approfondimenti/<slug>/`.
+- **Form contatti e newsletter**: attivi su Brevo tramite funzioni serverless su Vercel. Gli iscritti newsletter finiscono nella lista Brevo ID 30 (`Newsletter sito delexcapital.com`).
+
+Per lavorare sul codice da un altro PC senza Kimi: clonare il repository con un account GitHub autorizzato (`git clone https://github.com/valeriopdg-boop/Xcapital.git`), installare Node.js LTS, eseguire `npm install`, modificare e fare `git push origin main` (Vercel pubblica da solo). Tutte le scelte di design e contenuto sono documentate in `AGENTS.md`.
+
 ## Verifiche
 
 ```bash
