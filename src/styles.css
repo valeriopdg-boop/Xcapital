@@ -396,7 +396,7 @@ main section.reveal.is-visible { opacity: 1; transform: none; }
 .transaction-facts a { color: var(--blue); }
 
 /* Advisory Board */
-.board-grid { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.board-grid { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .board-card { border: 1px solid var(--line); background: white; }
 .board-card img, .board-photo-pending { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center top; display: block; }
 .board-photo-pending { display: grid; place-items: center; background: var(--blue-light); color: var(--blue); }
@@ -409,7 +409,8 @@ main section.reveal.is-visible { opacity: 1; transform: none; }
 .person-card .board-card-link > div { padding: 28px; }
 .board-card .board-card-link > div { padding: 20px; }
 .board-card > div { padding: 20px; }
-.board-card h3 { margin: 4px 0 0; font-size: 24px; }
+.board-card h3 { margin: 4px 0 0; font-size: 20px; }
+.board-card .board-card-link > div { padding: 16px 18px; }
 .roles-grid { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .roles-grid .competency { min-height: 150px; }
 .quote-section { padding: clamp(40px, 5vw, 70px) clamp(28px, 5vw, 80px); }
@@ -535,7 +536,11 @@ main section.reveal.is-visible { opacity: 1; transform: none; }
   .method-steps.model-grid li { min-height: 0; padding: 0 0 26px 74px; }
   .clients-grid { grid-template-columns: 1fr; }
   .clients-grid .competency:nth-child(n+4) { margin-top: -1px; }
-  .board-grid, .mandate-grid, .roles-grid { grid-template-columns: 1fr; }
+  .board-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .board-card h3 { font-size: 17px; }
+  .board-card .board-card-link > div, .board-card > div { padding: 12px 14px; }
+  .board-card .eyebrow { font-size: 10px; }
+  .mandate-grid, .roles-grid { grid-template-columns: 1fr; }
   .values-grid article:nth-child(odd), .contact-details > * { border-right: 0; }
   .contact-details > * { border-bottom: 1px solid var(--line); }
   .contact-details > *:last-child { border-bottom: 0; }
