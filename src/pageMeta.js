@@ -40,13 +40,13 @@ export function pageMeta(pathname) {
   const title = titles[path]
     || (article ? `${article.title} | Delex Capital` : null)
     || (hub ? hub.seoTitle : null)
-    || (transaction ? `${transaction.client} – ${transaction.type} | Delex Capital` : null)
+    || (transaction ? (transaction.seoTitle || `${transaction.client} – ${transaction.type} | Delex Capital`) : null)
     || "Pagina non trovata | Delex Capital";
 
   const description = descriptions[path]
     || article?.excerpt
     || hub?.seoDescription
-    || (transaction ? `${transaction.client}: ${transaction.type} seguita da Delex Capital come ${transaction.role}. Area: ${transaction.area}.` : null)
+    || (transaction ? (transaction.seoDescription || `${transaction.client}: ${transaction.type} seguita da Delex Capital come ${transaction.role}. Area: ${transaction.area}.`) : null)
     || "Boutique indipendente di advisory per operazioni straordinarie, capitale ed esecuzione strategica.";
 
   return { title, description };

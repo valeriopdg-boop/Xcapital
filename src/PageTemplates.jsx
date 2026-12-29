@@ -90,7 +90,7 @@ function PageHero({ eyebrow, title, description, image = "/assets/hero-team.webp
 }
 
 function TransactionCard({ transaction }) {
-  return <Link className="transaction-card" href={`/track-record/${transaction.slug}/`}><div className="transaction-logo"><img src={transaction.image} alt={transaction.client} /></div><p className="eyebrow">{transaction.area}</p><h3>{transaction.client}</h3><p>{transaction.type}</p><strong>{transaction.amount}</strong><span>Scheda operazione <ArrowRight aria-hidden="true" /></span></Link>;
+  return <Link className="transaction-card" href={`/track-record/${transaction.slug}/`}>{transaction.image && <div className="transaction-logo"><img src={transaction.image} alt={transaction.client} /></div>}<p className="eyebrow">{transaction.area} · {transaction.year}</p><h3>{transaction.client}</h3><p>{transaction.type}</p><strong>{transaction.amount}</strong><span>Scheda operazione <ArrowRight aria-hidden="true" /></span></Link>;
 }
 
 function MandateCard({ mandate }) {
@@ -477,19 +477,20 @@ export function TrackRecordPage({ slug }) {
     const similar = transactions.filter((item) => item.slug !== slug && item.area === transaction.area).slice(0, 2);
     return (
       <>
-        <PageHero eyebrow={`Track Record · ${transaction.area}`} title={`${transaction.client}: ${transaction.type}`} description={`Operazione conclusa seguita da Delex Capital come ${transaction.role}.`} cta={false} crumbs={[{ label: "Home", href: "/" }, { label: "Track Record", href: "/track-record/" }, { label: transaction.client }]} />
-        <section className="transaction-detail light-section" id="page-content">
-          <div className="transaction-detail-logo"><img src={transaction.image} alt={transaction.client} /></div>
+        <PageHero eyebrow={`Track Record · ${transaction.area} · ${transaction.year}`} title={transaction.title || `${transaction.client}: ${transaction.type}`} description={`Operazione conclusa seguita da Delex Capital come ${transaction.role}.`} cta={false} crumbs={[{ label: "Home", href: "/" }, { label: "Track Record", href: "/track-record/" }, { label: transaction.client }]} />
+        <section className={transaction.image ? "transaction-detail light-section" : "transaction-detail transaction-detail-no-logo light-section"} id="page-content">
+          {transaction.image && <div className="transaction-detail-logo"><img src={transaction.image} alt={transaction.client} /></div>}
           <div>
             <p className="eyebrow">Valore dell’operazione</p>
             <h2>{transaction.amount}</h2>
             <dl className="transaction-facts">
+              <div><dt>Anno</dt><dd>{transaction.year}</dd></div>
               <div><dt>Area di servizio</dt><dd><Link href={transaction.areaPath}>{transaction.area}</Link></dd></div>
               <div><dt>Tipo di operazione</dt><dd>{transaction.type}</dd></div>
               <div><dt>Ruolo di Delex Capital</dt><dd>{transaction.role}</dd></div>
               <div><dt>Stato</dt><dd>Conclusa</dd></div>
             </dl>
-            <p>Un incarico seguito con presidio specialistico nelle fasi decisive dell’operazione</p>
+            <p>{transaction.text || "Un incarico seguito con presidio specialistico nelle fasi decisive dell’operazione"}</p>
             {similar.length > 0 && <p>Operazioni simili: {similar.map((item, index) => <span key={item.slug}>{index > 0 && " · "}<Link href={`/track-record/${item.slug}/`}>{item.client}</Link></span>)}</p>}
             <Link className="text-link dark-link" href="/track-record/">Torna al Track Record <ArrowRight aria-hidden="true" /></Link>
           </div>

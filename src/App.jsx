@@ -44,9 +44,12 @@ const LEGACY_REDIRECTS = {
   "/track-record/socopet-terzo-round/": "/track-record/socopet-3-round/",
   "/track-record/socopet-secondo-round/": "/track-record/socopet-2-round/",
   "/track-record/wearena-secondo-round/": "/track-record/wearena-2-round/",
-  "/track-record/royal-primo-round/": "/track-record/royal-1-round/",
-  "/track-record/ellemme-minibond-uno/": "/track-record/ellemme-minibond-1-milione/",
-  "/track-record/ellemme-minibond-cinque/": "/track-record/ellemme-minibond-5-milioni/",
+  "/track-record/royal-primo-round/": "/track-record/",
+  "/track-record/ellemme-minibond-uno/": "/track-record/",
+  "/track-record/ellemme-minibond-cinque/": "/track-record/",
+  "/track-record/ellemme-minibond-1-milione/": "/track-record/",
+  "/track-record/ellemme-minibond-5-milioni/": "/track-record/",
+  "/track-record/royal-1-round/": "/track-record/",
 };
 
 function resolvePage(pathname) {
@@ -98,6 +101,8 @@ export function App({ initialPath }) {
     document.title = meta.title;
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) metaDescription.setAttribute("content", meta.description);
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute("href", `https://www.delexcapital.com${effectivePath}`);
     document.documentElement.dataset.routeStatus = page.notFound ? "404" : "200";
   }, [page.notFound, effectivePath]);
 

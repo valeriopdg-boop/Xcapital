@@ -103,6 +103,7 @@ h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; }
 .transaction-card strong { margin-top: auto; font-size: 18px; }
 .transaction-card > span { margin-top: 24px; display: inline-flex; align-items: center; gap: 10px; color: var(--blue); font-size: 13px; font-weight: 600; }
 .transaction-detail { padding: clamp(75px, 8vw, 120px) clamp(28px, 5vw, 80px); display: grid; grid-template-columns: minmax(220px, .45fr) minmax(0, 1fr); align-items: center; gap: clamp(40px, 7vw, 100px); }
+.transaction-detail-no-logo { grid-template-columns: minmax(0, 860px); justify-content: center; }
 .transaction-detail-logo { min-height: 320px; display: grid; place-items: center; background: white; border: 1px solid var(--line); }
 .transaction-detail-logo img { max-width: 220px; max-height: 180px; object-fit: contain; }
 .transaction-detail h2 { margin-bottom: 15px; font-size: clamp(48px, 6vw, 82px); }
