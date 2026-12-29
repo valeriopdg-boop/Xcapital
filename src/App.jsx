@@ -50,6 +50,7 @@ const LEGACY_REDIRECTS = {
   "/track-record/ellemme-minibond-1-milione/": "/track-record/",
   "/track-record/ellemme-minibond-5-milioni/": "/track-record/",
   "/track-record/royal-1-round/": "/track-record/",
+  "/track-record/ellemme-strumento-partecipativo/": "/track-record/ellemme-minibond/",
 };
 
 function resolvePage(pathname) {

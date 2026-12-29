@@ -435,8 +435,8 @@ export const transactions = [
     slug: "iride-acque-credem",
     year: "2026",
     client: "Iride Acque SB",
-    type: "Fusioni e raccolta: investimento di Credem Euromobiliare Private Asset SGR",
-    title: "Iride Acque SB - Fusioni e raccolta: investimento di Credem Euromobiliare Private Asset SGR",
+    type: "Investimento di Credem Euromobiliare Private Asset SGR",
+    title: "Iride Acque SB - Investimento di Credem Euromobiliare Private Asset SGR",
     area: "Finanza & Raccolta di capitali",
     areaPath: "/servizi/finanza-raccolta-capitali/",
     amount: "fino a € 3.000.000",
@@ -504,7 +504,7 @@ export const transactions = [
   { slug: "wearena-2-round", year: "2022", client: "WeArena S.p.A.", type: "Raccolta di capitale – 2° round", area: "Crescita & Startup", areaPath: "/servizi/crescita-startup/", amount: "€ 500.000,00", image: "/assets/clients/wearena.png", role: "Advisory nella raccolta di equity" },
   { slug: "socopet-2-round", year: "2021", client: "Socopet S.r.l.", type: "Raccolta di capitale – 2° round", area: "Crescita & Startup", areaPath: "/servizi/crescita-startup/", amount: "€ 1.000.000,00", image: "/assets/clients/socopet.png", role: "Advisory nella raccolta di equity" },
   { slug: "iride-acque-1-round", year: "2021", client: "Iride Acque S.r.l.", type: "Raccolta di capitale – 1° round", area: "Crescita & Startup", areaPath: "/servizi/crescita-startup/", amount: "€ 700.000,00", image: "/assets/clients/iride-acque.png", role: "Advisory nella raccolta di equity" },
-  { slug: "ellemme-strumento-partecipativo", year: "2021", client: "Ellemme S.p.A.", type: "Strumento finanziario partecipativo", area: "Finanza & Raccolta di capitali", areaPath: "/servizi/finanza-raccolta-capitali/", amount: "€ 1.000.000,00", image: "/assets/clients/ellemme.png", role: "Advisor nell’operazione" },
+  { slug: "ellemme-minibond", year: "2021", client: "Ellemme S.p.A.", type: "Prestito obbligazionario (minibond)", area: "Finanza & Raccolta di capitali", areaPath: "/servizi/finanza-raccolta-capitali/", amount: "€ 980.000,00", image: "/assets/clients/ellemme.png", role: "Advisor nell’operazione" },
 ];
 
 // Mandati in corso (Company Profile, dati al 30 giugno 2026): nessuna scheda dedicata.

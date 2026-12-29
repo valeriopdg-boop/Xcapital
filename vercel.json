@@ -36,6 +36,8 @@
     { "source": "/track-record/ellemme-minibond-1-milione", "destination": "/track-record/", "statusCode": 301 },
     { "source": "/track-record/ellemme-minibond-5-milioni", "destination": "/track-record/", "statusCode": 301 },
     { "source": "/track-record/royal-1-round", "destination": "/track-record/", "statusCode": 301 },
+    { "source": "/track-record/ellemme-strumento-partecipativo/", "destination": "/track-record/ellemme-minibond/", "statusCode": 301 },
+    { "source": "/track-record/ellemme-strumento-partecipativo", "destination": "/track-record/ellemme-minibond/", "statusCode": 301 },
     { "source": "/growth/(.*)", "destination": "/servizi/", "statusCode": 301 },
     { "source": "/advisory/", "destination": "/servizi/advisory-strategico/", "statusCode": 301 },
     { "source": "/finanza/", "destination": "/servizi/finanza-raccolta-capitali/", "statusCode": 301 },
