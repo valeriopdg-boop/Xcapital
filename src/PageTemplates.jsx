@@ -596,7 +596,10 @@ export function AboutPage() {
             <h3>Studio Nicola Perrotti</h3>
             <p className="partnership-lead">Assistenza legale completa per imprenditori, società e gruppi: un punto di riferimento giuridico integrato alle fasi decisive di crescita, acquisizione e passaggio generazionale</p>
             <p className="partnership-address">Corso Martiri della Libertà, 23 – 25122 Brescia</p>
-            <Link className="text-link dark-link" href="/servizi/advisory-strategico/">Scopri la sinergia con Advisory strategico <ArrowRight aria-hidden="true" /></Link>
+            <div className="button-row partnership-buttons">
+              <a className="button button-primary" href="https://www.linkedin.com/in/perrottinicola/" target="_blank" rel="noreferrer"><LinkedinLogo aria-hidden="true" /> LinkedIn Nicola Perrotti</a>
+              <Link className="text-link dark-link" href="/servizi/advisory-strategico/">Scopri Advisory strategico <ArrowRight aria-hidden="true" /></Link>
+            </div>
           </div>
           <div className="partnership-services">
             <p className="eyebrow">Aree di assistenza legale</p>

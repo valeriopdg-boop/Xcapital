@@ -358,6 +358,8 @@ main section.reveal.is-visible { opacity: 1; transform: none; }
 .legal-areas { margin: 16px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
 .legal-areas li { display: flex; align-items: flex-start; gap: 9px; font-size: 14px; line-height: 1.45; color: var(--ink); }
 .legal-areas svg { color: var(--blue); flex: 0 0 auto; margin-top: 1px; }
+.partnership-buttons { margin-top: 6px; gap: 20px; }
+.partnership-buttons .button { min-height: 46px; font-size: 13px; }
 .partnership-note { max-width: 1320px; margin: 18px auto 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
 
 /* XCapital Point teaser (Chi siamo) */
