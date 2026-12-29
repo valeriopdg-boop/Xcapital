@@ -147,7 +147,7 @@ export function SiteLayout({ children }) {
             <img className="footer-logo" src="/assets/xcapital-logo.png" alt="Delex Capital" />
           </Link>
           <nav className="footer-nav" aria-label="Navigazione a piè di pagina">
-            <Link href="/chi-siamo/#advisory-board">Chi siamo</Link>
+            <Link href="/chi-siamo/">Chi siamo</Link>
             <Link href="/chi-siamo/#partnership">Partnership</Link>
             <Link href="/servizi/">Servizi</Link>
             <Link href="/track-record/">Track Record</Link>

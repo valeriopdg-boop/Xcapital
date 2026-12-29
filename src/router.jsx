@@ -33,6 +33,7 @@ export function navigate(href) {
 
   window.history.pushState({}, "", `${destination.pathname}${destination.search}${destination.hash}`);
   window.dispatchEvent(new PopStateEvent("popstate"));
+  if (!destination.hash) document.documentElement.scrollTop = 0;
 }
 
 export function Link({ href, children, onClick, ...props }) {
