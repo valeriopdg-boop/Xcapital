@@ -393,7 +393,7 @@ export const advisoryBoard = [
     name: "Fabio Carretta",
     role: "Managing Partner",
     description: "Guida la strategia complessiva di Delex Capital, con esperienza nell’investment banking e nella gestione di operazioni finanziarie complesse.",
-    image: "/assets/team/fabio-carretta.jpg",
+    image: "/assets/team/fabio-carretta.jpg?v=3",
     linkedin: null,
   },
   {
@@ -407,7 +407,7 @@ export const advisoryBoard = [
     name: "Anna Roberta Baj",
     role: "Advisory Board",
     description: "Profilo in aggiornamento.",
-    image: "/assets/team/anna-roberta-baj.jpg",
+    image: "/assets/team/anna-roberta-baj.jpg?v=3",
     linkedin: null,
   },
   {
