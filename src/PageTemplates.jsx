@@ -42,6 +42,32 @@ function StatNumber({ value }) {
   return <strong ref={ref}>{display}</strong>;
 }
 
+function formatItalianToday() {
+  return new Intl.DateTimeFormat("it-IT", { day: "numeric", month: "long", year: "numeric" }).format(new Date());
+}
+
+function TodayStatsNote() {
+  const [today, setToday] = useState(formatItalianToday);
+
+  useEffect(() => {
+    let interval;
+    const update = () => setToday(formatItalianToday());
+    update();
+    const now = new Date();
+    const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 2);
+    const timeout = setTimeout(() => {
+      update();
+      interval = setInterval(update, 24 * 60 * 60 * 1000);
+    }, midnight.getTime() - now.getTime());
+    return () => {
+      clearTimeout(timeout);
+      if (interval) clearInterval(interval);
+    };
+  }, []);
+
+  return <p className="stats-note" suppressHydrationWarning>Dati aggiornati al {today}</p>;
+}
+
 function PageHero({ eyebrow, title, description, image = "/assets/hero-team.webp", imageAlt = "Professionisti Delex Capital al lavoro", cta = true, crumbs }) {
   return (
     <section className="hero page-hero" aria-labelledby="page-title">
@@ -240,7 +266,7 @@ export function HomePage() {
           <article><StatNumber value="13+" /><span>Aree di settore</span></article>
           <article><StatNumber value="20+" /><span>Anni di esperienza combinata</span></article>
         </div>
-        <p className="stats-note">Dati aggiornati al 30 giugno 2026</p>
+        <TodayStatsNote />
       </section>
 
       <section className="method-section light-section" id="metodo">
