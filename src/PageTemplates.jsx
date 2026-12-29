@@ -183,7 +183,7 @@ export function HomePage() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
           <p className="eyebrow">Consulenza strategica indipendente</p>
-          <h1 id="hero-title">Advisory indipendente per M&A, finanza straordinaria, immobiliare ed energia.</h1>
+          <h1 id="hero-title">Advisory indipendente per M&A, finanza straordinaria, immobiliare ed energia</h1>
           <p className="hero-lead"><strong>Dalla strategia alla crescita. Risultati concreti, competenze reali.</strong><br />Una boutique indipendente che affianca imprenditori, aziende e investitori in operazioni straordinarie, raccolta di capitale ed esecuzione strategica.</p>
           <div className="button-row"><Link className="button button-primary" href="/prenota/">Prenota una call gratuita <ArrowRight aria-hidden="true" /></Link><Link className="text-link" href="/servizi/">Scopri i servizi <ArrowRight aria-hidden="true" /></Link></div>
           <Link className="scroll-cue" href="#valori"><ArrowDown aria-hidden="true" /> Scorri</Link>
